@@ -2,7 +2,7 @@
 
 **FP&A tool for expense accounts: budget vs. actual expenses, rolling forecasts (3+9 / 6+6 / 9+3), invoice-level over-budget tracking and next-year budget proposals — in a single HTML file that runs entirely in your browser, with no internet, no installation and no server.**
 
-![100% Offline](https://img.shields.io/badge/100%25-Offline-2ea44f) ![No install](https://img.shields.io/badge/install-none-blue) ![Single file](https://img.shields.io/badge/single%20HTML%20file-~1.35%20MB-informational) ![Languages](https://img.shields.io/badge/UI-English%20%7C%20العربية-orange) ![Scope](https://img.shields.io/badge/scope-expenses%20only-yellow)
+![100% Offline](https://img.shields.io/badge/100%25-Offline-2ea44f) ![No install](https://img.shields.io/badge/install-none-blue) ![Single file](https://img.shields.io/badge/single%20HTML%20file-~1.45%20MB-informational) ![Languages](https://img.shields.io/badge/UI-English%20%7C%20العربية-orange) ![Scope](https://img.shields.io/badge/scope-expenses%20only-yellow)
 
 ### ⬇️ [Download the tool (single file)](https://github.com/mohanadjawad/fpa-expense-budget-analyzer/releases/latest/download/FPA_Budget_And_GL_Analyzer.html) · ▶️ [Live demo](https://mohanadjawad.github.io/fpa-expense-budget-analyzer/)
 
@@ -36,6 +36,7 @@ The interface starts in **English**; switch to **Arabic** (full right-to-left la
 |---|---|
 | **Import Data** | Import an expense budget (monthly columns or one annual total) and actual expenses (a full General Ledger with dates and invoice numbers, or a monthly summary). Automatic column matching for English and Arabic headers. |
 | **Dashboard** | Budget performance on one page: YTD budget, YTD actual, YTD variance, full-year forecast (EAC) and budget available after commitments; monthly spend vs budget; YTD variance by account; a budget-to-forecast bridge; budget use by department; and the material variances table. Filter by period and department, and show amounts in units, thousands, millions or billions. Each chart can be copied as an image or saved as PNG. |
+| **OPEX approvals / CAPEX approvals** | Purchase request (PR) budget control **before** spend becomes actual: enter department, region, budget line, amount and description; the tool shows what is available on the line and the budget controller approves or rejects (with comment). Approval queue, PR register, availability by line, utilization by department and requests by region. Excel import/export of PRs. |
 | **Account Summary** | Per account: original budget, actual spend, open commitments (POs), net available budget, **year-to-date (YTD) variance**, **estimate at completion (EAC)**, materiality flags, variance classification and explanatory notes. |
 | **Rolling Forecasts** | Original budget and 3+9 / 6+6 / 9+3 forecasts, with closed months locked to actuals, auto-fill helpers (run-rate, prior 3-month trend) and **approve & freeze** of a forecast version. |
 | **Monthly Overruns** | Month cards and a chronological invoice list showing the **first invoice that broke each monthly budget** and every invoice after it. |
@@ -63,6 +64,26 @@ The **last closed month** is detected automatically from the data and can be pin
 - **Analytical review indicators:** possible duplicate entries, invoices split within 3 days, month-end concentration, missing reference numbers.
 - **Approve & freeze** forecast versions so late postings cannot change an approved forecast.
 - **Change log:** every import and manual change (commitments, notes, budget/forecast cells, overrides, closed month, materiality) is recorded with timestamp, old and new value, saved with the project and exported as its own Excel sheet.
+
+## Purchase request (PR) approvals
+
+Two pages, **OPEX approvals** and **CAPEX approvals**, add budget control to the analysis:
+
+| Item | Rule |
+|---|---|
+| Available on a line | Control budget − actual spend − open POs (OPEX) − approved PRs not yet invoiced |
+| Pending PRs | Shown as a pipeline; they do not reserve budget until approved |
+| Status flow | Pending → Approved (committed) → Invoiced; or Rejected / Cancelled (released) |
+| Over budget | The requester must give a justification; approval is recorded as an exception and needs a comment |
+| Segregation of duties | Warning (and a required comment) when the signatory has the requester's name |
+| Possible duplicates | Warning when a pending/approved PR on the same line has the same amount within 7 days |
+| Audit trail | Each PR keeps its decision history (who, when, comment, availability at the time), chained with a checksum so edits made outside the tool are flagged |
+
+- **OPEX** lines are the budget accounts already loaded in the tool; the control budget can be the original budget or a 3+9 / 6+6 / 9+3 forecast.
+- **CAPEX** lines are defined separately (add on screen or import from Excel) and do not affect the OPEX analytics.
+- **Excel import** of PRs with English or Arabic headers: every imported PR enters as Pending, with control totals and a list of rejected rows (unknown line, invalid amount, duplicate PR number).
+- **Excel export:** PR register, availability by line (OPEX and CAPEX) and the approval audit trail.
+- PR data is kept in the browser (localStorage) and inside **Save Project**.
 
 ## Excel export
 
@@ -121,7 +142,8 @@ HTML5, CSS3 and vanilla JavaScript — no framework, no build step, no backend. 
 - **تجربة مباشرة من المتصفح:** [افتح الأداة أونلاين](https://mohanadjawad.github.io/fpa-expense-budget-analyzer/) — تعمل بنفس الطريقة داخل متصفحك، وأي ملف ترفعه يُعالج على جهازك ولا يُرسل لأي خادم.
 - **أهم الخصائص:** لوحة مؤشرات لأداء الميزانية مع رسوم بيانية وفلاتر للفترة والقسم، مقارنة YTD، التوقع الكامل للسنة (EAC)، حد الأهمية النسبية بالاتجاهين، اعتماد وتجميد نسخ التوقعات، مؤشرات الفحص التحليلي (القيود المكررة، تجزئة الفواتير، تركز نهاية الشهر، القيود بدون مرجع)، سجل كامل للتعديلات، وتقرير Excel بلغة الواجهة يبدأ بلوحة مؤشرات تفاعلية (قائمتان للشهر والقسم، معادلات ورسوم Excel أصلية) تليها 6 أوراق تفصيلية.
 - **الملفات الكبيرة:** تمت تجربتها على سجل أستاذ عام من 100,000 سطر ومبالغ بالمليارات: التحديث الكامل حوالي ثانيتين وتصدير التقرير حوالي 10 ثوانٍ.
-- **النطاق:** حسابات المصروفات فقط؛ لا تُستخدم لحسابات الإيرادات.
+- **موافقات طلبات الشراء (PR):** صفحتان «موافقات OPEX» و«موافقات CAPEX»: يُدخل القسم الطالب والمنطقة وبند الموازنة والمبلغ والوصف، فتعرض الأداة المتاح على البند (الموازنة − الفعلي − أوامر الشراء القائمة − الطلبات المعتمدة غير المفوترة)، ثم يوقّع مراقب الموازنة بالموافقة أو الرفض قبل أن يصبح المصروف فعلياً. تشمل: قائمة انتظار التوقيع، سجل الطلبات وحالاتها، مبرر إلزامي عند التجاوز، تنبيه فصل المهام والطلبات المكررة، سجل قرارات مقاوم للتعديل، واستيراد وتصدير Excel.
+- **النطاق:** حسابات المصروفات فقط؛ لا تُستخدم لحسابات الإيرادات (بنود CAPEX في صفحة الموافقات مستقلة عن التحليلات).
 
 الوثيقة الكاملة بالعربية: [`docs/FPA_System_Documentation_And_Cloud_Guide.md`](docs/FPA_System_Documentation_And_Cloud_Guide.md)
 

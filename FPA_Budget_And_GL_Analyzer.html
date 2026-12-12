@@ -509,6 +509,77 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       .kpi-value { font-size: 15px; }
       .kpi-sub { flex-direction: column; align-items: flex-start; gap: 2px; }
     }
+
+    /* ---------- Purchase Request (PR) approvals: OPEX & CAPEX ---------- */
+    .pr-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .pr-title { font-size: 18px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .pr-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; max-width: 820px; }
+    .pr-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pr-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 16px; align-items: start; margin-bottom: 16px; }
+    .pr-grid > .card { margin-bottom: 0; }
+    .pr-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+    .pr-form-grid .form-group { min-width: 0; }
+    .pr-form-grid .span2 { grid-column: 1 / -1; }
+    .pr-form-grid .form-control { width: 100%; }
+    .pr-req { color: var(--danger); }
+    .pr-avail { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; background: var(--surface-alt); margin-top: 12px; }
+    .pr-avail.is-ok { border-color: var(--success-border); background: #f0fdf4; }
+    .pr-avail.is-warn { border-color: var(--warning-border); background: #fffbeb; }
+    .pr-avail.is-over { border-color: var(--danger-border); background: #fef2f2; }
+    .pr-avail-verdict { font-weight: 800; font-size: 13.5px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .pr-avail.is-ok .pr-avail-verdict { color: var(--success); }
+    .pr-avail.is-warn .pr-avail-verdict { color: var(--warning); }
+    .pr-avail.is-over .pr-avail-verdict { color: var(--danger); }
+    .pr-avail-rows { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; font-size: 12px; }
+    .pr-avail-rows .lbl { color: var(--text-muted); }
+    .pr-avail-rows .tot { font-weight: 800; border-top: 1px solid var(--border-strong); padding-top: 4px; margin-top: 2px; }
+    .pr-formula { font-size: 11px; color: var(--text-light); margin-top: 8px; }
+    .pr-bar { position: relative; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 8px; display: flex; }
+    .pr-bar > span { display: block; height: 100%; }
+    .pr-bar .seg-actual { background: #1e3a8a; }
+    .pr-bar .seg-commit { background: #6d28d9; }
+    .pr-bar .seg-this { background: repeating-linear-gradient(45deg, #f59e0b, #f59e0b 4px, #fbbf24 4px, #fbbf24 8px); }
+    .pr-bar .seg-over { background: #dc2626; }
+    .pr-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+    .pr-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-inline-end: 4px; vertical-align: -1px; }
+    .pr-queue { display: flex; flex-direction: column; gap: 10px; max-height: 720px; overflow-y: auto; }
+    .pr-qcard { border: 1px solid var(--border); border-inline-start: 4px solid var(--success); border-radius: 6px; padding: 10px 12px; background: var(--surface); }
+    .pr-qcard.is-warn { border-inline-start-color: #d97706; }
+    .pr-qcard.is-over { border-inline-start-color: var(--danger); background: #fffafa; }
+    .pr-qtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .pr-qno { font-weight: 800; font-size: 13px; }
+    .pr-qamt { font-weight: 800; font-size: 15px; }
+    .pr-qmeta { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+    .pr-qdesc { font-size: 12px; margin-top: 4px; }
+    .pr-qactions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .pr-empty { text-align: center; color: var(--text-muted); padding: 26px 12px; font-size: 12.5px; }
+    .pr-kpis { margin-bottom: 16px; }
+    .pr-util { display: flex; align-items: center; gap: 6px; min-width: 120px; }
+    .pr-util .progress-wrap { flex: 1; height: 8px; margin: 0; }
+    .pr-util .num { font-size: 11px; min-width: 44px; }
+    .pr-tag { display: inline-block; direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-family: 'Consolas', monospace; font-weight: 700; }
+    .pr-acts { display: flex; gap: 4px; flex-wrap: nowrap; }
+    .pr-acts .btn { padding: 3px 7px; font-size: 11px; }
+    .pr-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 2100; align-items: center; justify-content: center; padding: 20px; }
+    .pr-modal > .card { max-width: 640px; width: 100%; margin: 0; max-height: calc(100vh - 40px); overflow-y: auto; }
+    .pr-modal textarea.form-control { width: 100%; min-height: 70px; resize: vertical; }
+    .pr-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 12px; margin-bottom: 12px; }
+    .pr-kv dt { color: var(--text-muted); font-weight: 600; }
+    .pr-kv dd { margin: 0; }
+    .pr-timeline { list-style: none; border-inline-start: 2px solid var(--border-strong); padding-inline-start: 14px; margin: 6px 0 0; }
+    .pr-timeline li { position: relative; padding: 0 0 10px; font-size: 12px; }
+    .pr-timeline li::before { content: ""; position: absolute; inset-inline-start: -20px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+    .pr-timeline .when { color: var(--text-light); font-size: 11px; }
+    .pr-integrity { font-size: 11.5px; font-weight: 700; margin-top: 6px; }
+    .pr-sample { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #fffbeb; border: 1px solid var(--warning-border); border-inline-start: 4px solid #d97706; color: #78350f; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 12.5px; }
+    .pr-import-summary { font-size: 12px; }
+    .pr-import-summary table { margin-top: 8px; }
+    @media (max-width: 1100px) { .pr-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 768px) {
+      .pr-form-grid { grid-template-columns: minmax(0, 1fr); }
+      .pr-toolbar { width: 100%; }
+      .pr-modal { padding: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -552,6 +623,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     </button>
     <button class="nav-tab active" data-tab="tab-overview" onclick="switchTab('tab-overview')" data-tip="tip_nav_overview">
       <span data-i18n="nav_overview">لوحة المؤشرات</span>
+    </button>
+    <button class="nav-tab" data-tab="tab-pr-opex" onclick="switchTab('tab-pr-opex')" data-tip="tip_nav_pr_opex">
+      <span data-i18n="nav_pr_opex">موافقات OPEX</span>
+      <span id="nav-pr-opex-badge" class="badge-count" style="display:none">0</span>
+    </button>
+    <button class="nav-tab" data-tab="tab-pr-capex" onclick="switchTab('tab-pr-capex')" data-tip="tip_nav_pr_capex">
+      <span data-i18n="nav_pr_capex">موافقات CAPEX</span>
+      <span id="nav-pr-capex-badge" class="badge-count" style="display:none">0</span>
     </button>
     <button class="nav-tab" data-tab="tab-dashboard" onclick="switchTab('tab-dashboard')" data-tip="tip_nav_summary">
       <span data-i18n="nav_summary">ملخص الحسابات ونسب الأداء</span>
@@ -776,6 +855,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
          DASHBOARD: KPIs, CHARTS & MATERIAL VARIANCES (drawn by renderOverview)
     =========================================== -->
     <section id="tab-overview" class="tab-section active"></section>
+
+    <!-- ==========================================
+         PURCHASE REQUEST (PR) APPROVALS: OPEX & CAPEX (built by buildPrPage / renderPrPages)
+    =========================================== -->
+    <section id="tab-pr-opex" class="tab-section"></section>
+    <section id="tab-pr-capex" class="tab-section"></section>
 
     <!-- ==========================================
          TAB 2: ACCOUNT SUMMARY, COMMITMENTS, MATERIALITY & VARIANCE %
@@ -1261,6 +1346,11 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- PR decision / details / import summary dialog -->
+  <div id="pr-modal" class="pr-modal" role="dialog" aria-modal="true" onclick="if (event.target === this) prCloseModal()">
+    <div class="card" id="pr-modal-card"></div>
   </div>
 
   <!-- Toast Notification -->
@@ -4508,6 +4598,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       renderSheet5Tab();
       renderNextYearTable();
       renderOverview();
+      renderPrPages();
     }
 
     function populateFilterDropdowns() {
@@ -5049,7 +5140,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     // 15. SAVE / LOAD PROJECT JSON & MANUAL ENTRY MODAL
     // ============================================================================
     function saveProjectJSON() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      // Purchase-request approvals travel with the project file
+      const blob = new Blob([JSON.stringify(Object.assign({}, appState, { prModule: prState }), null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -5066,6 +5158,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         try {
           const parsed = JSON.parse(e.target.result);
           if (parsed && parsed.accounts) {
+            if (parsed.prModule) { prState = prNormalize(parsed.prModule); prPersist(); }
+            delete parsed.prModule;
             appState = parsed;
             if (!appState.materiality) appState.materiality = { pct: 10, amount: 5000 };
             if (!Array.isArray(appState.changeLog)) appState.changeLog = [];
@@ -6467,11 +6561,1226 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refreshFrozenColumns, 150); });
     }
 
+
+    // ============================================================================
+    // 20. PURCHASE REQUEST (PR) APPROVALS & BUDGET AVAILABILITY (OPEX / CAPEX)
+    // ----------------------------------------------------------------------------
+    // Budget control before spend becomes actual:
+    //   Available = Control budget − Actual spend − Open POs (OPEX only) − Approved PRs not yet invoiced
+    // Pending PRs are shown as a pipeline but do not reduce availability until approved.
+    // Status flow: pending -> approved (committed) -> converted (invoiced / posted to actuals)
+    //              pending -> rejected | cancelled (withdrawn);  approved -> cancelled (released)
+    // Each PR keeps its own decision history, chained with a checksum so that later edits of a
+    // saved file are detectable. Data persists in this browser (localStorage) and inside Save Project.
+    // ============================================================================
+    const PR_STORE_KEY = 'fpa_pr_module_v1';
+    const PRS = {
+      ar: {
+        nav_opex: 'موافقات OPEX', nav_capex: 'موافقات CAPEX',
+        title_opex: 'موافقات طلبات الشراء: المصروفات التشغيلية (OPEX)',
+        title_capex: 'موافقات طلبات الشراء: المصروفات الرأسمالية (CAPEX)',
+        sub_opex: 'أدخل طلب الشراء (PR) فتتحقق الأداة فوراً من الموازنة المتاحة للحساب قبل أن يتحول المصروف إلى فعلي، ثم يوقّع مراقب الموازنة بالموافقة أو الرفض. الموازنة والفعلي مأخوذان من بيانات الأداة.',
+        sub_capex: 'أدخل طلب الشراء الرأسمالي فتتحقق الأداة من المتاح في بند الموازنة الرأسمالية، ثم يوقّع مراقب الموازنة. بنود CAPEX مستقلة عن تحليلات المصروفات التشغيلية.',
+        btn_import: 'استيراد PRات (Excel)', btn_template: 'نموذج الاستيراد', btn_export: 'تصدير سجل الموافقات (Excel)',
+        control_ver: 'الموازنة المعتمدة للرقابة',
+        k_budget: 'الموازنة السنوية', k_actual: 'الفعلي حتى الآن', k_committed: 'الملتزم به', k_committed_sub: 'أوامر شراء {po} + طلبات معتمدة {pr}',
+        k_committed_sub_c: 'طلبات معتمدة غير مفوترة', k_pending: 'طلبات قيد المراجعة', k_pending_sub: '{n} طلب', k_avail: 'المتاح للصرف', k_avail_sub: 'بعد اعتماد المعلّق: {v}',
+        form_title: 'طلب شراء جديد', form_sub: 'الحقول المعلّمة بـ * إلزامية. يُسجَّل الطلب «قيد المراجعة» ولا يحجز الموازنة إلا بعد الموافقة.',
+        f_no: 'رقم الطلب (PR)', f_date: 'تاريخ الطلب', f_dept: 'القسم الطالب', f_region: 'المنطقة / الفرع', f_line_opex: 'بند الموازنة (الحساب)', f_line_capex: 'بند الموازنة الرأسمالية',
+        f_amount: 'المبلغ المطلوب', f_requester: 'مقدّم الطلب', f_desc: 'وصف الطلب (عن ماذا)', f_just: 'مبرر تجاوز الموازنة', f_just_ph: 'إلزامي لأن المبلغ يتجاوز المتاح: لماذا الصرف ضروري وما مصدر التغطية؟',
+        f_line_pick: '— اختر البند —', f_line_all: 'عرض كل البنود', f_line_other_dept: 'بنود أقسام أخرى',
+        btn_submit: 'إرسال للموافقة', btn_reset: 'مسح',
+        av_pick: 'اختر بند الموازنة وأدخل المبلغ لعرض المتاح.',
+        av_ok: '✅ ضمن الموازنة المتاحة', av_warn: '⚠️ ضمن الموازنة لكن الاستهلاك سيتجاوز {p}%', av_over: '⛔ يتجاوز المتاح بمبلغ {v}',
+        av_budget: 'الموازنة السنوية', av_actual: 'الفعلي', av_po: 'أوامر شراء قائمة', av_appr: 'طلبات معتمدة غير مفوترة', av_avail: 'المتاح الآن', av_this: 'هذا الطلب', av_after: 'المتاح بعد هذا الطلب', av_pending: 'طلبات أخرى قيد المراجعة على البند',
+        av_formula: 'المتاح = الموازنة − الفعلي − أوامر الشراء القائمة − الطلبات المعتمدة غير المفوترة. الطلبات قيد المراجعة لا تحجز الموازنة.',
+        av_formula_c: 'المتاح = موازنة البند − الفعلي − الطلبات المعتمدة غير المفوترة. الطلبات قيد المراجعة لا تحجز الموازنة.',
+        lg_actual: 'فعلي', lg_commit: 'ملتزم به', lg_this: 'هذا الطلب', lg_over: 'تجاوز',
+        dup_warn: '⚠️ احتمال تكرار: الطلب {no} على نفس البند وبنفس المبلغ خلال 7 أيام.',
+        queue_title: 'بانتظار التوقيع', queue_sub: 'الأقدم أولاً. المتاح يُحسب لحظياً ويتغير مع كل موافقة.', queue_empty: 'لا توجد طلبات بانتظار الموافقة.',
+        days_ago: 'منذ {n} يوم', today: 'اليوم',
+        btn_approve: 'موافقة', btn_reject: 'رفض', btn_details: 'التفاصيل', btn_convert: 'تمت الفوترة', btn_cancel: 'إلغاء / تحرير', btn_withdraw: 'سحب',
+        lines_title: 'المتاح حسب بند الموازنة', lines_sub: 'متابعة لحظية للموازنة والفعلي والالتزامات لكل بند.',
+        dept_title: 'الاستهلاك حسب القسم', region_title: 'الطلبات حسب المنطقة',
+        reg_title: 'سجل طلبات الشراء', reg_sub: 'كل الطلبات وحالاتها. القرارات لا تُعدَّل بعد تسجيلها؛ التصحيح يتم بإلغاء الطلب وإدخال طلب جديد.',
+        all_status: 'كل الحالات', all_depts: 'كل الأقسام', search: 'بحث', search_ph: 'رقم الطلب، الوصف، البند...',
+        st_pending: 'قيد المراجعة', st_approved: 'معتمد (ملتزم به)', st_rejected: 'مرفوض', st_converted: 'تمت الفوترة', st_cancelled: 'ملغى / محرر',
+        th_no: 'رقم الطلب', th_date: 'التاريخ', th_dept: 'القسم', th_region: 'المنطقة', th_line: 'البند', th_desc: 'الوصف', th_req: 'مقدّم الطلب', th_amount: 'المبلغ', th_status: 'الحالة',
+        th_decision: 'القرار (من / متى)', th_avail_dec: 'المتاح عند القرار', th_actions: 'إجراءات', th_code: 'الرمز', th_name: 'اسم البند', th_budget: 'الموازنة', th_actual: 'الفعلي',
+        th_po: 'أوامر شراء', th_appr: 'معتمد غير مفوتر', th_pending: 'قيد المراجعة', th_avail: 'المتاح', th_util: 'الاستهلاك', th_count: 'عدد', total: 'الإجمالي',
+        over_flag: 'تجاوز', no_rows: 'لا توجد بيانات.',
+        capex_title: 'بنود الموازنة الرأسمالية (CAPEX)', capex_sub: 'عرّف بنود CAPEX وموازناتها، وحدّث الفعلي عند تسجيل الأصل. يمكن الاستيراد من Excel.',
+        capex_add: 'إضافة بند', capex_import: 'استيراد بنود (Excel)', capex_template: 'نموذج البنود', capex_empty: 'لا توجد بنود رأسمالية بعد. أضف بنداً أو استورد ملفاً لتبدأ الموافقات.',
+        c_code: 'رمز البند', c_name: 'اسم البند / المشروع', c_dept: 'القسم', c_region: 'المنطقة', c_budget: 'الموازنة', c_actual: 'الفعلي حتى الآن',
+        opex_empty: 'لا توجد حسابات موازنة بعد. استورد الميزانية من تبويب «استيراد البيانات» أولاً.',
+        sample_text: '<strong>طلبات تجريبية معروضة.</strong> تُحذف تلقائياً عند إدخال أو استيراد أول طلب حقيقي.', sample_btn: 'حذف الطلبات التجريبية',
+        m_approve: 'الموافقة على طلب الشراء', m_approve_over: 'موافقة استثنائية رغم تجاوز الموازنة', m_reject: 'رفض طلب الشراء', m_convert: 'تأكيد الفوترة (تحويل إلى فعلي)', m_cancel: 'إلغاء الطلب / تحرير الالتزام', m_details: 'تفاصيل الطلب وسجل القرارات',
+        m_reviewer: 'اسم المراجع / الموقّع', m_comment: 'التعليق', m_comment_req: 'التعليق (إلزامي)', m_confirm: 'تأكيد', m_close: 'إغلاق',
+        m_over_note: 'المبلغ يتجاوز المتاح بمبلغ {v}. الموافقة ستُسجَّل كاستثناء ويلزم تبرير.',
+        m_sod: '⚠️ فصل المهام: اسم الموقّع مطابق لمقدّم الطلب. يلزم تعليق يوضح السبب.',
+        m_convert_opex: 'أكّد فقط بعد ترحيل الفاتورة إلى الفعلي (GL) واستيرادها في الأداة، وإلا سيظهر المتاح أعلى من حقيقته مؤقتاً.',
+        m_convert_capex_add: 'إضافة مبلغ الطلب إلى الفعلي في بند CAPEX', m_amount_actual: 'المبلغ الفعلي المفوتر',
+        m_just: 'مبرر مقدّم الطلب', m_hist: 'سجل القرارات', integrity_ok: '✔ سلسلة السجل سليمة', integrity_bad: '✖ سلسلة السجل لا تطابق: تم تعديل الملف خارج الأداة',
+        h_submitted: 'تقديم الطلب', h_imported: 'استيراد الطلب', h_approved: 'موافقة', h_approved_over: 'موافقة استثنائية (تجاوز)', h_rejected: 'رفض', h_converted: 'تمت الفوترة', h_cancelled: 'إلغاء / تحرير',
+        err_dept: 'اختر القسم الطالب.', err_line: 'اختر بند الموازنة.', err_amount: 'أدخل مبلغاً صحيحاً أكبر من صفر.', err_desc: 'أدخل وصف الطلب.', err_just: 'المبلغ يتجاوز المتاح: أدخل مبرر التجاوز.',
+        err_no_dup: 'رقم الطلب {no} مستخدم مسبقاً.', err_reviewer: 'أدخل اسم الموقّع.', err_comment: 'التعليق إلزامي لهذا القرار.',
+        ok_submit: 'تم تسجيل الطلب {no} وإرساله للموافقة.', ok_decision: 'تم تسجيل القرار على الطلب {no}.',
+        imp_title: 'نتيجة استيراد طلبات الشراء', imp_read: 'صفوف مقروءة', imp_ok: 'طلبات مستوردة (قيد المراجعة)', imp_sum: 'إجمالي المبالغ المستوردة', imp_skip: 'صفوف مرفوضة',
+        imp_row: 'الصف', imp_reason: 'السبب', r_amount: 'مبلغ غير صالح', r_line: 'بند الموازنة غير موجود', r_dup: 'رقم طلب مكرر', r_type: 'نوع الطلب لا يخص هذه الصفحة', r_desc: 'الوصف فارغ',
+        imp_note: 'كل الطلبات المستوردة تدخل «قيد المراجعة»: القرار يُتخذ داخل الأداة فقط ليبقى سجل التوقيع كاملاً.',
+        cimp_title: 'نتيجة استيراد بنود CAPEX', cimp_ok: 'بنود جديدة', cimp_upd: 'بنود محدّثة', r_code: 'الرمز فارغ', r_budget: 'موازنة غير صالحة',
+        err_file: 'تعذر قراءة الملف أو لا يحتوي على صفوف.',
+        ok_export: 'تم تصدير سجل الموافقات.', ok_line: 'تمت إضافة البند {c}.', err_line_code: 'أدخل رمز البند واسمه وموازنة صحيحة.', err_line_dup: 'الرمز {c} موجود مسبقاً.',
+        x_register: 'سجل طلبات الشراء', x_opex: 'متاح OPEX حسب البند', x_capex: 'متاح CAPEX حسب البند', x_audit: 'سجل تدقيق الموافقات', x_type: 'النوع', x_over: 'تجاوز الموازنة',
+        x_just: 'مبرر التجاوز', x_submitted_at: 'تاريخ التقديم', x_dec_by: 'الموقّع', x_dec_at: 'تاريخ القرار', x_dec_comment: 'تعليق القرار', x_integrity: 'سلامة السجل', x_at: 'التوقيت', x_action: 'الإجراء',
+        x_by: 'بواسطة', x_comment: 'التعليق', x_hash: 'رمز التحقق', yes: 'نعم', no: 'لا', ok: 'سليم', broken: 'معدّل',
+        tip_nav_opex: 'صفحة موافقات طلبات الشراء التشغيلية: إدخال الطلب، فحص المتاح، والتوقيع بالموافقة أو الرفض قبل أن يصبح المصروف فعلياً.',
+        tip_nav_capex: 'صفحة موافقات طلبات الشراء الرأسمالية مع بنود CAPEX مستقلة وفحص المتاح لكل بند.'
+      },
+      en: {
+        nav_opex: 'OPEX approvals', nav_capex: 'CAPEX approvals',
+        title_opex: 'Purchase request approvals: operating expenses (OPEX)',
+        title_capex: 'Purchase request approvals: capital expenditure (CAPEX)',
+        sub_opex: 'Enter a purchase request (PR) and the tool checks the account\'s available budget before the spend becomes actual; the budget controller then signs off (approve or reject). Budget and actuals come from the data in this tool.',
+        sub_capex: 'Enter a capital purchase request and the tool checks what is available on the CAPEX budget line; the budget controller then signs off. CAPEX lines are kept separate from the OPEX analytics.',
+        btn_import: 'Import PRs (Excel)', btn_template: 'Import template', btn_export: 'Export approvals register (Excel)',
+        control_ver: 'Budget used for control',
+        k_budget: 'Full-year budget', k_actual: 'Actual to date', k_committed: 'Committed', k_committed_sub: 'Open POs {po} + approved PRs {pr}',
+        k_committed_sub_c: 'Approved PRs not yet invoiced', k_pending: 'PRs awaiting approval', k_pending_sub: '{n} requests', k_avail: 'Available to spend', k_avail_sub: 'If all pending are approved: {v}',
+        form_title: 'New purchase request', form_sub: 'Fields marked * are required. The PR is logged as Pending and only reserves budget once approved.',
+        f_no: 'PR number', f_date: 'Request date', f_dept: 'Requesting department', f_region: 'Region / branch', f_line_opex: 'Budget line (account)', f_line_capex: 'CAPEX budget line',
+        f_amount: 'Requested amount', f_requester: 'Requested by', f_desc: 'Description (what for)', f_just: 'Over-budget justification', f_just_ph: 'Required because the amount exceeds what is available: why is the spend necessary and how will it be covered?',
+        f_line_pick: '— Select a line —', f_line_all: 'Show all lines', f_line_other_dept: 'Other departments\' lines',
+        btn_submit: 'Submit for approval', btn_reset: 'Clear',
+        av_pick: 'Select a budget line and enter the amount to see what is available.',
+        av_ok: '✅ Within available budget', av_warn: '⚠️ Within budget, but utilization will exceed {p}%', av_over: '⛔ Exceeds available budget by {v}',
+        av_budget: 'Full-year budget', av_actual: 'Actual', av_po: 'Open POs', av_appr: 'Approved PRs not yet invoiced', av_avail: 'Available now', av_this: 'This request', av_after: 'Available after this request', av_pending: 'Other pending PRs on this line',
+        av_formula: 'Available = budget − actual − open POs − approved PRs not yet invoiced. Pending PRs do not reserve budget.',
+        av_formula_c: 'Available = line budget − actual − approved PRs not yet invoiced. Pending PRs do not reserve budget.',
+        lg_actual: 'Actual', lg_commit: 'Committed', lg_this: 'This request', lg_over: 'Over budget',
+        dup_warn: '⚠️ Possible duplicate: PR {no} has the same line and amount within 7 days.',
+        queue_title: 'Awaiting sign-off', queue_sub: 'Oldest first. Availability is live and changes with every approval.', queue_empty: 'No requests are awaiting approval.',
+        days_ago: '{n} days ago', today: 'today',
+        btn_approve: 'Approve', btn_reject: 'Reject', btn_details: 'Details', btn_convert: 'Invoiced', btn_cancel: 'Cancel / release', btn_withdraw: 'Withdraw',
+        lines_title: 'Availability by budget line', lines_sub: 'Live tracking of budget, actuals and commitments per line.',
+        dept_title: 'Utilization by department', region_title: 'Requests by region',
+        reg_title: 'Purchase request register', reg_sub: 'Every request and its status. Decisions cannot be edited once recorded; corrections are made by cancelling and entering a new request.',
+        all_status: 'All statuses', all_depts: 'All departments', search: 'Search', search_ph: 'PR number, description, line...',
+        st_pending: 'Pending', st_approved: 'Approved (committed)', st_rejected: 'Rejected', st_converted: 'Invoiced', st_cancelled: 'Cancelled / released',
+        th_no: 'PR no.', th_date: 'Date', th_dept: 'Department', th_region: 'Region', th_line: 'Budget line', th_desc: 'Description', th_req: 'Requested by', th_amount: 'Amount', th_status: 'Status',
+        th_decision: 'Decision (by / when)', th_avail_dec: 'Available at decision', th_actions: 'Actions', th_code: 'Code', th_name: 'Line name', th_budget: 'Budget', th_actual: 'Actual',
+        th_po: 'Open POs', th_appr: 'Approved, not invoiced', th_pending: 'Pending', th_avail: 'Available', th_util: 'Utilization', th_count: 'Count', total: 'Total',
+        over_flag: 'Over', no_rows: 'No data.',
+        capex_title: 'CAPEX budget lines', capex_sub: 'Define the CAPEX lines and their budgets, and update actuals when assets are recorded. Excel import is supported.',
+        capex_add: 'Add line', capex_import: 'Import lines (Excel)', capex_template: 'Lines template', capex_empty: 'No CAPEX lines yet. Add a line or import a file to start approving requests.',
+        c_code: 'Line code', c_name: 'Line / project name', c_dept: 'Department', c_region: 'Region', c_budget: 'Budget', c_actual: 'Actual to date',
+        opex_empty: 'No budget accounts yet. Import the budget on the Import Data tab first.',
+        sample_text: '<strong>Sample requests shown.</strong> They are removed automatically when you enter or import your first real request.', sample_btn: 'Remove sample requests',
+        m_approve: 'Approve purchase request', m_approve_over: 'Exception approval over budget', m_reject: 'Reject purchase request', m_convert: 'Confirm invoiced (convert to actual)', m_cancel: 'Cancel request / release commitment', m_details: 'Request details and decision history',
+        m_reviewer: 'Reviewer / signatory name', m_comment: 'Comment', m_comment_req: 'Comment (required)', m_confirm: 'Confirm', m_close: 'Close',
+        m_over_note: 'The amount exceeds what is available by {v}. The approval will be recorded as an exception and needs a justification.',
+        m_sod: '⚠️ Segregation of duties: the signatory has the same name as the requester. A comment explaining why is required.',
+        m_convert_opex: 'Confirm only after the invoice is posted to actuals (GL) and imported here; otherwise availability is temporarily overstated.',
+        m_convert_capex_add: 'Add the amount to the CAPEX line\'s actual', m_amount_actual: 'Invoiced amount',
+        m_just: 'Requester justification', m_hist: 'Decision history', integrity_ok: '✔ History chain intact', integrity_bad: '✖ History chain does not match: the file was edited outside the tool',
+        h_submitted: 'Submitted', h_imported: 'Imported', h_approved: 'Approved', h_approved_over: 'Exception approval (over budget)', h_rejected: 'Rejected', h_converted: 'Invoiced', h_cancelled: 'Cancelled / released',
+        err_dept: 'Select the requesting department.', err_line: 'Select a budget line.', err_amount: 'Enter a valid amount greater than zero.', err_desc: 'Enter a description.', err_just: 'The amount exceeds what is available: enter a justification.',
+        err_no_dup: 'PR number {no} is already used.', err_reviewer: 'Enter the signatory name.', err_comment: 'A comment is required for this decision.',
+        ok_submit: 'PR {no} logged and sent for approval.', ok_decision: 'Decision recorded on PR {no}.',
+        imp_title: 'Purchase request import result', imp_read: 'Rows read', imp_ok: 'Requests imported (pending)', imp_sum: 'Total amount imported', imp_skip: 'Rows rejected',
+        imp_row: 'Row', imp_reason: 'Reason', r_amount: 'Invalid amount', r_line: 'Budget line not found', r_dup: 'Duplicate PR number', r_type: 'Request type does not belong to this page', r_desc: 'Description is empty',
+        imp_note: 'All imported requests enter as Pending: decisions are taken inside the tool only, so the sign-off record stays complete.',
+        cimp_title: 'CAPEX lines import result', cimp_ok: 'New lines', cimp_upd: 'Updated lines', r_code: 'Code is empty', r_budget: 'Invalid budget',
+        err_file: 'The file could not be read or has no rows.',
+        ok_export: 'Approvals register exported.', ok_line: 'Line {c} added.', err_line_code: 'Enter a line code, a name and a valid budget.', err_line_dup: 'Code {c} already exists.',
+        x_register: 'PR register', x_opex: 'OPEX availability by line', x_capex: 'CAPEX availability by line', x_audit: 'Approval audit trail', x_type: 'Type', x_over: 'Over budget',
+        x_just: 'Over-budget justification', x_submitted_at: 'Submitted at', x_dec_by: 'Signed by', x_dec_at: 'Decision at', x_dec_comment: 'Decision comment', x_integrity: 'History integrity', x_at: 'Time', x_action: 'Action',
+        x_by: 'By', x_comment: 'Comment', x_hash: 'Checksum', yes: 'Yes', no: 'No', ok: 'Intact', broken: 'Altered',
+        tip_nav_opex: 'Operating purchase request approvals: enter the request, check availability and sign off (approve or reject) before the spend becomes actual.',
+        tip_nav_capex: 'Capital purchase request approvals with separate CAPEX budget lines and an availability check per line.'
+      }
+    };
+    function prt(k, vars) {
+      let s = (PRS[currentLang] && PRS[currentLang][k]) || PRS.en[k] || k;
+      if (vars) Object.keys(vars).forEach(v => { s = s.split('{' + v + '}').join(vars[v]); });
+      return s;
+    }
+    // Navigation labels and tooltips use the app's own dictionaries
+    Object.assign(I18N.ar, { nav_pr_opex: PRS.ar.nav_opex, nav_pr_capex: PRS.ar.nav_capex });
+    if (I18N.en) Object.assign(I18N.en, { nav_pr_opex: PRS.en.nav_opex, nav_pr_capex: PRS.en.nav_capex });
+    Object.assign(TIPS.ar, { tip_nav_pr_opex: { title: PRS.ar.nav_opex, body: PRS.ar.tip_nav_opex }, tip_nav_pr_capex: { title: PRS.ar.nav_capex, body: PRS.ar.tip_nav_capex } });
+    if (TIPS.en) Object.assign(TIPS.en, { tip_nav_pr_opex: { title: PRS.en.nav_opex, body: PRS.en.tip_nav_opex }, tip_nav_pr_capex: { title: PRS.en.nav_capex, body: PRS.en.tip_nav_capex } });
+
+    const PR_WARN_PCT = 90; // utilization above this after the request = amber warning
+    const PR_STATUSES = ['pending', 'approved', 'converted', 'rejected', 'cancelled'];
+
+    // Bilingual built-in texts (sample data) are {ar, en}; user texts are plain strings
+    function prTxt(v) {
+      if (v && typeof v === 'object') return v[currentLang === 'ar' ? 'ar' : 'en'] || v.en || v.ar || '';
+      return v === undefined || v === null ? '' : String(v);
+    }
+    function prRound(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+    function prTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function prFmtWhen(iso) {
+      const d = new Date(iso);
+      if (isNaN(d)) return String(iso || '');
+      return d.toLocaleString(currentLang === 'ar' ? 'ar-IQ-u-nu-latn' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+    function prNoTag(no) { return `<span class="pr-tag">${escapeHtml(no)}</span>`; }
+
+    // ---------------- State & persistence ----------------
+    function prEmptyState() {
+      return { version: 1, isSample: false, settings: { controlVersion: 'orig', reviewer: '' }, prs: [], capexLines: [], log: [] };
+    }
+    function prNormalize(s) {
+      const base = prEmptyState();
+      if (!s || typeof s !== 'object') return base;
+      const out = Object.assign(base, s);
+      out.settings = Object.assign(prEmptyState().settings, s.settings || {});
+      out.prs = Array.isArray(s.prs) ? s.prs.filter(p => p && p.id && p.type) : [];
+      out.prs.forEach(p => { if (!Array.isArray(p.history)) p.history = []; if (PR_STATUSES.indexOf(p.status) < 0) p.status = 'pending'; });
+      out.capexLines = Array.isArray(s.capexLines) ? s.capexLines.filter(l => l && l.id) : [];
+      out.log = Array.isArray(s.log) ? s.log : [];
+      return out;
+    }
+    function prLoadState() {
+      try {
+        const raw = window.localStorage && localStorage.getItem(PR_STORE_KEY);
+        if (raw) return prNormalize(JSON.parse(raw));
+      } catch (e) { /* storage blocked or corrupt: fall back to sample */ }
+      return prSampleState();
+    }
+    function prPersist() {
+      try { if (window.localStorage) localStorage.setItem(PR_STORE_KEY, JSON.stringify(prState)); } catch (e) { /* quota or blocked */ }
+    }
+    function prLog(action, detail) {
+      prState.log.push({ at: new Date().toISOString(), action, by: prState.settings.reviewer || '', detail: detail || '' });
+      if (prState.log.length > 5000) prState.log.splice(0, prState.log.length - 5000);
+    }
+
+    // ---------------- Tamper-evident decision history (FNV-1a checksum chain) ----------------
+    function prFnv(str) {
+      let h = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+      return ('0000000' + h.toString(16)).slice(-8);
+    }
+    function prEntryHash(pr, e, prev) {
+      const core = [pr.id, pr.no, pr.type, pr.lineId, prRound(pr.amount)].join('|');
+      return prFnv(prev + '|' + core + '|' + JSON.stringify([e.at, e.action, e.by || '', e.comment || '', e.snap || null, e.amount === undefined ? null : e.amount]));
+    }
+    function prAddHistory(pr, entry) {
+      const prev = pr.history.length ? pr.history[pr.history.length - 1].h : '';
+      const e = Object.assign({ at: new Date().toISOString() }, entry);
+      e.h = prEntryHash(pr, e, prev);
+      pr.history.push(e);
+    }
+    function prVerify(pr) {
+      let prev = '';
+      for (const e of pr.history) {
+        if (prEntryHash(pr, e, prev) !== e.h) return false;
+        prev = e.h;
+      }
+      return true;
+    }
+
+    // ---------------- Budget lines & availability ----------------
+    function prLines(type) {
+      if (type === 'CAPEX') {
+        return prState.capexLines.map(l => ({ id: l.id, code: l.code, name: prTxt(l.name), dept: prTxt(l.dept), region: prTxt(l.region) }))
+          .sort((a, b) => String(a.code).localeCompare(String(b.code)));
+      }
+      return Object.values(appState.accounts)
+        .map(a => ({ id: a.accountNo, code: a.accountNo, name: a.accountName, dept: a.department, region: '' }))
+        .sort((a, b) => String(a.code).localeCompare(String(b.code)));
+    }
+    function prLineInfo(type, id) {
+      if (type === 'CAPEX') {
+        const l = prState.capexLines.find(x => x.id === id);
+        return l ? { id: l.id, code: l.code, name: prTxt(l.name), dept: prTxt(l.dept), region: prTxt(l.region) } : null;
+      }
+      const a = appState.accounts[id];
+      return a ? { id: a.accountNo, code: a.accountNo, name: a.accountName, dept: a.department, region: '' } : null;
+    }
+    function prLineLabel(type, id) {
+      const l = prLineInfo(type, id);
+      return l ? `${l.code} · ${l.name}` : `${id} (${currentLang === 'ar' ? 'غير موجود' : 'not found'})`;
+    }
+    function prAvail(type, lineId, excludeId) {
+      let budget = 0, actual = 0, po = 0, exists = false;
+      if (type === 'CAPEX') {
+        const l = prState.capexLines.find(x => x.id === lineId);
+        if (l) { exists = true; budget = Number(l.budget) || 0; actual = Number(l.actual) || 0; }
+      } else {
+        const a = appState.accounts[lineId];
+        if (a) {
+          exists = true;
+          budget = sumArr(getBenchmarkMonthlyArray(a, prState.settings.controlVersion || 'orig'));
+          actual = sumArr(a.actualMonthly);
+          po = Number(a.commitments) || 0;
+        }
+      }
+      let approved = 0, pending = 0, pendingN = 0;
+      prState.prs.forEach(p => {
+        if (p.type !== type || p.lineId !== lineId || p.id === excludeId) return;
+        if (p.status === 'approved') approved += Number(p.amount) || 0;
+        else if (p.status === 'pending') { pending += Number(p.amount) || 0; pendingN++; }
+      });
+      const available = budget - actual - po - approved;
+      return { exists, budget, actual, po, approved, pending, pendingN, available, used: actual + po + approved };
+    }
+    function prVerdict(av, amount) {
+      if (!av.exists) return 'over';
+      if (amount > av.available + 1e-9) return 'over';
+      const util = av.budget > 0 ? ((av.used + amount) / av.budget) * 100 : 100;
+      return util > PR_WARN_PCT ? 'warn' : 'ok';
+    }
+    function prSnap(av) {
+      return { budget: prRound(av.budget), actual: prRound(av.actual), po: prRound(av.po), approved: prRound(av.approved), available: prRound(av.available) };
+    }
+    function prUtilBar(used, budget) {
+      const pct = budget > 0 ? (used / budget) * 100 : (used > 0 ? 100 : 0);
+      const color = pct > 100 ? '#dc2626' : pct > PR_WARN_PCT ? '#d97706' : '#15803d';
+      return `<div class="pr-util"><div class="progress-wrap"><div class="progress-bar" style="width:${Math.min(100, Math.max(0, pct)).toFixed(1)}%; background:${color};"></div></div><span class="num">${budget > 0 ? pct.toFixed(0) + '%' : '—'}</span></div>`;
+    }
+    function prStatusPill(s) {
+      const cls = { pending: 'pill-warning', approved: 'pill-info', converted: 'pill-success', rejected: 'pill-danger', cancelled: 'pill-neutral' }[s] || 'pill-neutral';
+      return `<span class="pill ${cls}">${escapeHtml(prt('st_' + s))}</span>`;
+    }
+    function prNextNo(type) {
+      const yr = String(appState.fiscalYear || new Date().getFullYear());
+      const prefix = `${type === 'CAPEX' ? 'CPR' : 'PR'}-${yr}-`;
+      let max = 0;
+      prState.prs.forEach(p => {
+        if (String(p.no).indexOf(prefix) === 0) { const n = parseInt(String(p.no).slice(prefix.length), 10); if (n > max) max = n; }
+      });
+      return prefix + String(max + 1).padStart(4, '0');
+    }
+    function prNewId() { return 'pr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8); }
+    function prLastDecision(p) {
+      for (let i = p.history.length - 1; i >= 0; i--) {
+        const e = p.history[i];
+        if (e.action !== 'submitted' && e.action !== 'imported') return e;
+      }
+      return null;
+    }
+    function prFindDuplicate(type, lineId, amount, date, excludeId) {
+      const d0 = Date.parse(date || '');
+      return prState.prs.find(p => p.type === type && p.id !== excludeId && p.lineId === lineId &&
+        (p.status === 'pending' || p.status === 'approved') && Math.abs((Number(p.amount) || 0) - amount) < 0.005 &&
+        (isNaN(d0) || Math.abs(Date.parse(p.date) - d0) <= 7 * 86400000));
+    }
+    // The first real request replaces the sample requests
+    function prDropSampleIfNeeded() {
+      if (!prState.isSample) return;
+      prState = prEmptyState();
+      showToast(currentLang === 'ar' ? 'تم حذف الطلبات التجريبية.' : 'Sample requests removed.');
+    }
+    function prClearSample() {
+      prState = prEmptyState();
+      prPersist();
+      prRebuildAll();
+    }
+
+    // ---------------- Page skeleton (built once per language) ----------------
+    let __prBuiltLang = null;
+    function buildPrPage(type) {
+      const sec = document.getElementById(type === 'CAPEX' ? 'tab-pr-capex' : 'tab-pr-opex');
+      if (!sec) return;
+      const k = type.toLowerCase();
+      const isAr = currentLang === 'ar';
+      const verOpts = isAr
+        ? { orig: 'الميزانية الأصلية', f3_9: 'توقعات 3+9', f6_6: 'توقعات 6+6', f9_3: 'توقعات 9+3' }
+        : { orig: 'Original budget', f3_9: '3+9 forecast', f6_6: '6+6 forecast', f9_3: '9+3 forecast' };
+      const ctrl = type === 'OPEX'
+        ? `<div class="form-group" style="min-width:170px;"><label>${escapeHtml(prt('control_ver'))}</label>
+             <select class="form-control" id="pr-ctrl-ver" onchange="prSetControlVersion(this.value)">${Object.keys(verOpts).map(v => `<option value="${v}"${prState.settings.controlVersion === v ? ' selected' : ''}>${escapeHtml(verOpts[v])}</option>`).join('')}</select></div>`
+        : '';
+      const capexCard = type === 'CAPEX' ? `
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">🏗️ ${escapeHtml(prt('capex_title'))}</div><div class="card-subtitle">${escapeHtml(prt('capex_sub'))}</div></div>
+            <div class="pr-toolbar">
+              <label class="btn btn-outline btn-sm" style="margin:0;">📂 ${escapeHtml(prt('capex_import'))}<input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="prImportCapexLines(event)" /></label>
+              <button class="btn btn-outline btn-sm" onclick="prDownloadCapexTemplate()">📄 ${escapeHtml(prt('capex_template'))}</button>
+            </div>
+          </div>
+          <div class="filter-bar" style="margin-bottom:10px;">
+            <div class="form-group" style="min-width:100px;"><label>${escapeHtml(prt('c_code'))} <span class="pr-req">*</span></label><input class="form-control" id="pr-cl-code" dir="auto" placeholder="CAP-01" /></div>
+            <div class="form-group" style="min-width:200px; flex:1;"><label>${escapeHtml(prt('c_name'))} <span class="pr-req">*</span></label><input class="form-control" id="pr-cl-name" dir="auto" /></div>
+            <div class="form-group"><label>${escapeHtml(prt('c_dept'))}</label><input class="form-control" id="pr-cl-dept" dir="auto" list="pr-dl-dept-capex" /></div>
+            <div class="form-group"><label>${escapeHtml(prt('c_region'))}</label><input class="form-control" id="pr-cl-region" dir="auto" list="pr-dl-region" /></div>
+            <div class="form-group" style="min-width:120px;"><label>${escapeHtml(prt('c_budget'))} <span class="pr-req">*</span></label><input class="form-control num" id="pr-cl-budget" inputmode="decimal" /></div>
+            <div class="form-group" style="min-width:120px;"><label>${escapeHtml(prt('c_actual'))}</label><input class="form-control num" id="pr-cl-actual" inputmode="decimal" placeholder="0" /></div>
+            <button class="btn btn-primary" onclick="prAddCapexLine()">➕ ${escapeHtml(prt('capex_add'))}</button>
+          </div>
+          <div class="table-wrapper" style="max-height:340px;"><table><thead id="pr-cl-head"></thead><tbody id="pr-cl-body"></tbody><tfoot id="pr-cl-foot"></tfoot></table></div>
+        </div>` : '';
+
+      sec.innerHTML = `
+        <div id="pr-${k}-sample"></div>
+        <div class="pr-head">
+          <div><div class="pr-title">${type === 'CAPEX' ? '🏗️' : '🧾'} ${escapeHtml(prt('title_' + k))}</div><div class="pr-sub">${escapeHtml(prt('sub_' + k))}</div></div>
+          <div class="pr-toolbar" style="align-items:flex-end;">
+            ${ctrl}
+            <label class="btn btn-outline" style="margin:0;">📂 ${escapeHtml(prt('btn_import'))}<input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="prImportPRs('${type}', event)" /></label>
+            <button class="btn btn-outline" onclick="prDownloadTemplate('${type}')">📄 ${escapeHtml(prt('btn_template'))}</button>
+            <button class="btn btn-success" onclick="prExportExcel()">📥 ${escapeHtml(prt('btn_export'))}</button>
+          </div>
+        </div>
+        <div class="kpi-grid pr-kpis" id="pr-${k}-kpis"></div>
+        ${capexCard}
+        <div class="pr-grid">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">➕ ${escapeHtml(prt('form_title'))}</div><div class="card-subtitle">${escapeHtml(prt('form_sub'))}</div></div></div>
+            <div class="pr-form-grid">
+              <div class="form-group"><label>${escapeHtml(prt('f_no'))}</label><input class="form-control" id="pr-${k}-no" dir="ltr" /></div>
+              <div class="form-group"><label>${escapeHtml(prt('f_date'))}</label><input type="date" class="form-control" id="pr-${k}-date" /></div>
+              <div class="form-group"><label>${escapeHtml(prt('f_dept'))} <span class="pr-req">*</span></label><input class="form-control" id="pr-${k}-dept" dir="auto" list="pr-dl-dept-${k}" oninput="prFillLineSelect('${type}')" onchange="prFillLineSelect('${type}')" autocomplete="off" /></div>
+              <div class="form-group"><label>${escapeHtml(prt('f_region'))}</label><input class="form-control" id="pr-${k}-region" dir="auto" list="pr-dl-region" autocomplete="off" /></div>
+              <div class="form-group span2"><label>${escapeHtml(prt(type === 'CAPEX' ? 'f_line_capex' : 'f_line_opex'))} <span class="pr-req">*</span></label><select class="form-control" id="pr-${k}-line" onchange="prOnLineChange('${type}')"></select></div>
+              <div class="form-group"><label>${escapeHtml(prt('f_amount'))} <span class="pr-req">*</span></label><input class="form-control num" id="pr-${k}-amount" inputmode="decimal" oninput="prUpdatePreview('${type}')" autocomplete="off" /></div>
+              <div class="form-group"><label>${escapeHtml(prt('f_requester'))}</label><input class="form-control" id="pr-${k}-requester" dir="auto" /></div>
+              <div class="form-group span2"><label>${escapeHtml(prt('f_desc'))} <span class="pr-req">*</span></label><input class="form-control" id="pr-${k}-desc" dir="auto" /></div>
+              <div class="form-group span2" id="pr-${k}-just-wrap" style="display:none;"><label>${escapeHtml(prt('f_just'))} <span class="pr-req">*</span></label><textarea class="form-control" id="pr-${k}-just" dir="auto" rows="2" placeholder="${escapeHtml(prt('f_just_ph'))}"></textarea></div>
+            </div>
+            <div class="pr-avail" id="pr-${k}-avail"></div>
+            <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="prSubmit('${type}')">📨 ${escapeHtml(prt('btn_submit'))}</button>
+              <button class="btn btn-outline" onclick="prResetForm('${type}')">${escapeHtml(prt('btn_reset'))}</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">✍️ ${escapeHtml(prt('queue_title'))} <span class="badge-count" id="pr-${k}-qcount" style="display:none;">0</span></div><div class="card-subtitle">${escapeHtml(prt('queue_sub'))}</div></div></div>
+            <div class="pr-queue" id="pr-${k}-queue"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">📊 ${escapeHtml(prt('lines_title'))}</div><div class="card-subtitle">${escapeHtml(prt('lines_sub'))}</div></div></div>
+          <div class="table-wrapper" style="max-height:420px;"><table><thead id="pr-${k}-lines-head"></thead><tbody id="pr-${k}-lines-body"></tbody><tfoot id="pr-${k}-lines-foot"></tfoot></table></div>
+        </div>
+        <div class="ov-grid2">
+          <div class="card"><div class="card-header"><div class="card-title">🏢 ${escapeHtml(prt('dept_title'))}</div></div><div class="table-wrapper" style="max-height:340px;"><table><thead id="pr-${k}-dept-head"></thead><tbody id="pr-${k}-dept-body"></tbody></table></div></div>
+          <div class="card"><div class="card-header"><div class="card-title">📍 ${escapeHtml(prt('region_title'))}</div></div><div class="table-wrapper" style="max-height:340px;"><table><thead id="pr-${k}-region-head"></thead><tbody id="pr-${k}-region-body"></tbody></table></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">🗂️ ${escapeHtml(prt('reg_title'))}</div><div class="card-subtitle">${escapeHtml(prt('reg_sub'))}</div></div></div>
+          <div class="filter-bar">
+            <div class="form-group"><label>${escapeHtml(prt('th_status'))}</label><select class="form-control" id="pr-${k}-f-status" onchange="renderPrRegister('${type}')"><option value="ALL">${escapeHtml(prt('all_status'))}</option>${PR_STATUSES.map(s => `<option value="${s}">${escapeHtml(prt('st_' + s))}</option>`).join('')}</select></div>
+            <div class="form-group"><label>${escapeHtml(prt('th_dept'))}</label><select class="form-control" id="pr-${k}-f-dept" onchange="renderPrRegister('${type}')"></select></div>
+            <div class="form-group" style="flex:1; min-width:200px;"><label>${escapeHtml(prt('search'))}</label><input class="form-control" id="pr-${k}-f-q" dir="auto" placeholder="${escapeHtml(prt('search_ph'))}" oninput="renderPrRegister('${type}')" /></div>
+          </div>
+          <div class="table-wrapper"><table><thead id="pr-${k}-reg-head"></thead><tbody id="pr-${k}-reg-body"></tbody><tfoot id="pr-${k}-reg-foot"></tfoot></table></div>
+        </div>
+        <datalist id="pr-dl-dept-${k}"></datalist>
+        ${type === 'OPEX' ? '<datalist id="pr-dl-region"></datalist>' : ''}`;
+      document.getElementById(`pr-${k}-date`).value = prTodayISO();
+    }
+
+    function prRebuildAll() {
+      // Keep what the user is typing when the language changes
+      const keep = {};
+      ['opex', 'capex'].forEach(k => ['no', 'date', 'dept', 'region', 'line', 'amount', 'requester', 'desc', 'just'].forEach(f => {
+        const el = document.getElementById(`pr-${k}-${f}`);
+        // Auto-suggested PR numbers are recalculated (the register may have changed)
+        if (el && !(f === 'no' && /^C?PR-\d{4}-\d{4}$/.test(el.value))) keep[`${k}-${f}`] = el.value;
+      }));
+      buildPrPage('OPEX');
+      buildPrPage('CAPEX');
+      __prBuiltLang = currentLang;
+      Object.keys(keep).forEach(id => { const el = document.getElementById('pr-' + id); if (el && keep[id] !== '') el.value = keep[id]; });
+      renderPrPagesNow(keep);
+    }
+
+    function renderPrPages() {
+      if (!document.getElementById('tab-pr-opex')) return;
+      if (__prBuiltLang !== currentLang) { prRebuildAll(); return; }
+      renderPrPagesNow();
+    }
+    function renderPrPagesNow(keep) {
+      ['OPEX', 'CAPEX'].forEach(type => {
+        const k = type.toLowerCase();
+        prFillDatalists(type);
+        prFillLineSelect(type, keep ? keep[`${k}-line`] : undefined);
+        const noEl = document.getElementById(`pr-${k}-no`);
+        // Keep a number the user typed; refresh the auto-suggested one
+        if (noEl && (!noEl.value || /^C?PR-\d{4}-\d{4}$/.test(noEl.value))) noEl.value = prNextNo(type);
+        renderPrSampleBar(type);
+        renderPrKpis(type);
+        renderPrQueue(type);
+        renderPrLines(type);
+        renderPrBreakdowns(type);
+        renderPrRegister(type);
+        if (type === 'CAPEX') renderPrCapexLines();
+        prUpdatePreview(type);
+        const n = prState.prs.filter(p => p.type === type && p.status === 'pending').length;
+        const badge = document.getElementById(`nav-pr-${k}-badge`);
+        if (badge) { badge.textContent = String(n); badge.style.display = n ? 'inline-block' : 'none'; }
+      });
+    }
+
+    function renderPrSampleBar(type) {
+      const el = document.getElementById(`pr-${type.toLowerCase()}-sample`);
+      if (!el) return;
+      el.innerHTML = prState.isSample
+        ? `<div class="pr-sample"><div>${prt('sample_text')}</div><button class="btn btn-outline btn-sm" onclick="prClearSample()">${escapeHtml(prt('sample_btn'))}</button></div>`
+        : '';
+    }
+
+    function prDepts(type) {
+      const s = new Set();
+      prLines(type).forEach(l => { if (l.dept) s.add(l.dept); });
+      prState.prs.forEach(p => { if (p.type === type && prTxt(p.dept)) s.add(prTxt(p.dept)); });
+      return [...s].sort((a, b) => a.localeCompare(b));
+    }
+    function prFillDatalists(type) {
+      const k = type.toLowerCase();
+      const dl = document.getElementById(`pr-dl-dept-${k}`);
+      if (dl) dl.innerHTML = prDepts(type).map(d => `<option value="${escapeHtml(d)}"></option>`).join('');
+      const rl = document.getElementById('pr-dl-region');
+      if (rl) {
+        const s = new Set();
+        prState.prs.forEach(p => { if (prTxt(p.region)) s.add(prTxt(p.region)); });
+        prState.capexLines.forEach(l => { if (prTxt(l.region)) s.add(prTxt(l.region)); });
+        rl.innerHTML = [...s].sort().map(r => `<option value="${escapeHtml(r)}"></option>`).join('');
+      }
+      const fd = document.getElementById(`pr-${k}-f-dept`);
+      if (fd) {
+        const cur = fd.value || 'ALL';
+        fd.innerHTML = `<option value="ALL">${escapeHtml(prt('all_depts'))}</option>` + prDepts(type).map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+        fd.value = [...fd.options].some(o => o.value === cur) ? cur : 'ALL';
+      }
+    }
+    // Lines of the chosen department first; the others stay selectable in a second group
+    function prFillLineSelect(type, keepVal) {
+      const k = type.toLowerCase();
+      const sel = document.getElementById(`pr-${k}-line`);
+      if (!sel) return;
+      const cur = keepVal !== undefined ? keepVal : sel.value;
+      const dept = ((document.getElementById(`pr-${k}-dept`) || {}).value || '').trim().toLowerCase();
+      const lines = prLines(type);
+      const opt = l => {
+        const av = prAvail(type, l.id);
+        return `<option value="${escapeHtml(l.id)}">${escapeHtml(l.code)} · ${escapeHtml(l.name)}${l.dept ? ' — ' + escapeHtml(l.dept) : ''}  [${escapeHtml(prt('th_avail'))}: ${fmtMoney(av.available)}]</option>`;
+      };
+      let html = `<option value="">${escapeHtml(prt('f_line_pick'))}</option>`;
+      const mine = dept ? lines.filter(l => (l.dept || '').toLowerCase() === dept) : [];
+      if (mine.length) {
+        html += `<optgroup label="${escapeHtml(dept ? (document.getElementById(`pr-${k}-dept`).value) : '')}">${mine.map(opt).join('')}</optgroup>`;
+        const rest = lines.filter(l => mine.indexOf(l) < 0);
+        if (rest.length) html += `<optgroup label="${escapeHtml(prt('f_line_other_dept'))}">${rest.map(opt).join('')}</optgroup>`;
+      } else {
+        html += lines.map(opt).join('');
+      }
+      sel.innerHTML = html;
+      sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
+      if (!sel.value && mine.length === 1) sel.value = mine[0].id;
+      prUpdatePreview(type);
+    }
+    function prOnLineChange(type) {
+      const k = type.toLowerCase();
+      const lineId = document.getElementById(`pr-${k}-line`).value;
+      const deptEl = document.getElementById(`pr-${k}-dept`);
+      const info = prLineInfo(type, lineId);
+      if (info && deptEl && !deptEl.value.trim() && info.dept) deptEl.value = info.dept;
+      const regEl = document.getElementById(`pr-${k}-region`);
+      if (info && regEl && !regEl.value.trim() && info.region) regEl.value = info.region;
+      prUpdatePreview(type);
+    }
+
+    // Availability panel shown while the request is being typed
+    function prAvailHtml(type, av, amount, excludeId) {
+      const verdict = prVerdict(av, amount);
+      const after = av.available - amount;
+      const bud = Math.max(av.budget, av.used + amount, 1);
+      const w = v => (Math.max(0, v) / bud * 100).toFixed(2);
+      const overAmt = Math.max(0, av.used + amount - av.budget);
+      const thisIn = Math.max(0, amount - overAmt);
+      const verdictTxt = verdict === 'over' ? prt('av_over', { v: fmtMoney(amount - Math.max(0, av.available)) })
+        : verdict === 'warn' ? prt('av_warn', { p: PR_WARN_PCT }) : prt('av_ok');
+      const row = (lbl, v, cls) => `<div class="lbl ${cls || ''}">${escapeHtml(lbl)}</div><div class="num ${cls || ''}">${fmtMoney(v)}</div>`;
+      return {
+        verdict,
+        html: `<div class="pr-avail-verdict">${escapeHtml(verdictTxt)}</div>
+          <div class="pr-avail-rows">
+            ${row(prt('av_budget'), av.budget)}
+            ${row('− ' + prt('av_actual'), av.actual)}
+            ${type === 'OPEX' ? row('− ' + prt('av_po'), av.po) : ''}
+            ${row('− ' + prt('av_appr'), av.approved)}
+            ${row('= ' + prt('av_avail'), av.available, 'tot')}
+            ${row('− ' + prt('av_this'), amount)}
+            ${row('= ' + prt('av_after'), after, 'tot')}
+            ${av.pendingN ? `<div class="lbl">${escapeHtml(prt('av_pending'))} (${av.pendingN})</div><div class="num">${fmtMoney(av.pending)}</div>` : ''}
+          </div>
+          <div class="pr-bar" aria-hidden="true"><span class="seg-actual" style="width:${w(av.actual)}%"></span><span class="seg-commit" style="width:${w(av.po + av.approved)}%"></span><span class="seg-this" style="width:${w(thisIn)}%"></span><span class="seg-over" style="width:${w(overAmt)}%"></span></div>
+          <div class="pr-legend"><span><i style="background:#1e3a8a"></i>${escapeHtml(prt('lg_actual'))}</span><span><i style="background:#6d28d9"></i>${escapeHtml(prt('lg_commit'))}</span><span><i style="background:#f59e0b"></i>${escapeHtml(prt('lg_this'))}</span><span><i style="background:#dc2626"></i>${escapeHtml(prt('lg_over'))}</span></div>`
+      };
+    }
+    function prUpdatePreview(type) {
+      const k = type.toLowerCase();
+      const box = document.getElementById(`pr-${k}-avail`);
+      if (!box) return;
+      const lineId = (document.getElementById(`pr-${k}-line`) || {}).value || '';
+      const amount = parseAmount((document.getElementById(`pr-${k}-amount`) || {}).value || '');
+      const justWrap = document.getElementById(`pr-${k}-just-wrap`);
+      if (!lineId) {
+        box.className = 'pr-avail';
+        box.innerHTML = `<div style="color:var(--text-muted);">${escapeHtml(prt('av_pick'))}</div><div class="pr-formula">${escapeHtml(prt(type === 'CAPEX' ? 'av_formula_c' : 'av_formula'))}</div>`;
+        if (justWrap) justWrap.style.display = 'none';
+        return;
+      }
+      const amt = isNaN(amount) || amount < 0 ? 0 : amount;
+      const av = prAvail(type, lineId);
+      const r = prAvailHtml(type, av, amt);
+      const dup = amt > 0 ? prFindDuplicate(type, lineId, amt, (document.getElementById(`pr-${k}-date`) || {}).value) : null;
+      box.className = 'pr-avail is-' + r.verdict;
+      box.innerHTML = r.html + (dup ? `<div class="pr-formula" style="color:var(--warning); font-weight:700;">${prt('dup_warn', { no: prNoTag(dup.no) })}</div>` : '') +
+        `<div class="pr-formula">${escapeHtml(prt(type === 'CAPEX' ? 'av_formula_c' : 'av_formula'))}</div>`;
+      if (justWrap) justWrap.style.display = (r.verdict === 'over' && amt > 0) ? '' : 'none';
+    }
+
+    function prResetForm(type) {
+      const k = type.toLowerCase();
+      ['amount', 'desc', 'just', 'requester'].forEach(f => { const el = document.getElementById(`pr-${k}-${f}`); if (el) el.value = ''; });
+      const noEl = document.getElementById(`pr-${k}-no`); if (noEl) noEl.value = prNextNo(type);
+      const dEl = document.getElementById(`pr-${k}-date`); if (dEl) dEl.value = prTodayISO();
+      prUpdatePreview(type);
+    }
+
+    function prSubmit(type) {
+      const k = type.toLowerCase();
+      const v = f => ((document.getElementById(`pr-${k}-${f}`) || {}).value || '').trim();
+      const lineId = v('line');
+      const amount = parseAmount(v('amount'));
+      const dept = v('dept') || ((prLineInfo(type, lineId) || {}).dept || '');
+      let no = v('no') || prNextNo(type);
+      if (!dept) return showToast('⚠️ ' + prt('err_dept'));
+      if (!lineId) return showToast('⚠️ ' + prt('err_line'));
+      if (isNaN(amount) || amount <= 0) return showToast('⚠️ ' + prt('err_amount'));
+      if (!v('desc')) return showToast('⚠️ ' + prt('err_desc'));
+      const wasSample = prState.isSample;
+      if (!wasSample && prState.prs.some(p => String(p.no).toLowerCase() === no.toLowerCase())) return showToast('⚠️ ' + prt('err_no_dup', { no }));
+      const av = prAvail(type, lineId);
+      const over = prVerdict(av, amount) === 'over';
+      if (over && !v('just')) { const j = document.getElementById(`pr-${k}-just`); if (j) j.focus(); return showToast('⚠️ ' + prt('err_just')); }
+      prDropSampleIfNeeded();
+      if (wasSample) {
+        if (type === 'CAPEX' && !prLineInfo(type, lineId)) { prRebuildAll(); return showToast('⚠️ ' + prt('err_line')); }
+        // The suggested number was based on the sample register: renumber from the clean register
+        if (/^C?PR-\d{4}-\d{4}$/.test(no) || prState.prs.some(p => String(p.no).toLowerCase() === no.toLowerCase())) no = prNextNo(type);
+      }
+      const pr = {
+        id: prNewId(), no, type, date: v('date') || prTodayISO(), dept, region: v('region'), lineId,
+        amount: prRound(amount), desc: v('desc'), requester: v('requester'), justification: over ? v('just') : '',
+        status: 'pending', overAtSubmit: over, createdAt: new Date().toISOString(), history: []
+      };
+      prAddHistory(pr, { action: 'submitted', by: pr.requester, comment: pr.justification, snap: prSnap(av) });
+      prState.prs.push(pr);
+      prPersist();
+      showToast('✅ ' + prt('ok_submit', { no }));
+      if (wasSample) prRebuildAll();
+      prResetForm(type);
+      renderPrPagesNow();
+    }
+
+    // ---------------- Summary renderers ----------------
+    function prTypeTotals(type) {
+      const t = { budget: 0, actual: 0, po: 0, approved: 0, pending: 0, pendingN: 0 };
+      prLines(type).forEach(l => {
+        const av = prAvail(type, l.id);
+        t.budget += av.budget; t.actual += av.actual; t.po += av.po; t.approved += av.approved; t.pending += av.pending; t.pendingN += av.pendingN;
+      });
+      t.available = t.budget - t.actual - t.po - t.approved;
+      return t;
+    }
+    function renderPrKpis(type) {
+      const el = document.getElementById(`pr-${type.toLowerCase()}-kpis`);
+      if (!el) return;
+      const t = prTypeTotals(type);
+      const card = (cls, lbl, val, sub) => `<div class="kpi-card ${cls}"><div class="kpi-label"><span>${escapeHtml(lbl)}</span></div><div class="kpi-value num">${fmtMoney(val)}</div><div class="kpi-sub"><span>${sub}</span></div></div>`;
+      const util = t.budget > 0 ? ((t.actual + t.po + t.approved) / t.budget) * 100 : 0;
+      el.innerHTML =
+        card('', prt('k_budget'), t.budget, prUtilBar(t.actual + t.po + t.approved, t.budget)) +
+        card('kpi-success', prt('k_actual'), t.actual, `<span class="num">${t.budget > 0 ? ((t.actual / t.budget) * 100).toFixed(1) : '0.0'}%</span>`) +
+        card('kpi-purple', prt('k_committed'), t.po + t.approved, type === 'OPEX'
+          ? escapeHtml(prt('k_committed_sub', { po: fmtMoney(t.po), pr: fmtMoney(t.approved) })) : escapeHtml(prt('k_committed_sub_c'))) +
+        card('kpi-warning', prt('k_pending'), t.pending, escapeHtml(prt('k_pending_sub', { n: t.pendingN }))) +
+        card(t.available < 0 ? 'kpi-danger' : 'kpi-success', prt('k_avail'), t.available, escapeHtml(prt('k_avail_sub', { v: fmtMoney(t.available - t.pending) })) + ` · <span class="num">${util.toFixed(1)}%</span>`);
+    }
+
+    function renderPrQueue(type) {
+      const k = type.toLowerCase();
+      const el = document.getElementById(`pr-${k}-queue`);
+      if (!el) return;
+      const list = prState.prs.filter(p => p.type === type && p.status === 'pending')
+        .sort((a, b) => (a.date + a.createdAt).localeCompare(b.date + b.createdAt));
+      const qc = document.getElementById(`pr-${k}-qcount`);
+      if (qc) { qc.textContent = String(list.length); qc.style.display = list.length ? 'inline-block' : 'none'; }
+      if (!list.length) { el.innerHTML = `<div class="pr-empty">${escapeHtml(prt('queue_empty'))}</div>`; return; }
+      const today = Date.parse(prTodayISO());
+      el.innerHTML = list.map(p => {
+        const av = prAvail(type, p.lineId, p.id);
+        const verdict = prVerdict(av, Number(p.amount) || 0);
+        const days = Math.max(0, Math.round((today - Date.parse(p.date)) / 86400000));
+        const verdictTxt = verdict === 'over' ? prt('av_over', { v: fmtMoney((Number(p.amount) || 0) - Math.max(0, av.available)) })
+          : verdict === 'warn' ? prt('av_warn', { p: PR_WARN_PCT }) : prt('av_ok');
+        return `<div class="pr-qcard is-${verdict}">
+          <div class="pr-qtop"><div><div class="pr-qno">${prNoTag(p.no)}</div>
+            <div class="pr-qmeta"><bdi>${escapeHtml(prTxt(p.dept))}</bdi>${prTxt(p.region) ? ' · <bdi>' + escapeHtml(prTxt(p.region)) + '</bdi>' : ''} · ${escapeHtml(isNaN(days) ? p.date : (days === 0 ? prt('today') : prt('days_ago', { n: days })))}</div></div>
+            <div class="pr-qamt num">${fmtMoney(p.amount)}</div></div>
+          <div class="pr-qdesc" dir="auto">${escapeHtml(prTxt(p.desc))}</div>
+          <div class="pr-qmeta"><bdi>${escapeHtml(prLineLabel(type, p.lineId))}</bdi></div>
+          <div class="pr-qmeta" style="margin-top:6px;"><strong>${escapeHtml(verdictTxt)}</strong> · ${escapeHtml(prt('av_avail'))}: <span class="num">${fmtMoney(av.available)}</span></div>
+          ${prUtilBar(av.used + (Number(p.amount) || 0), av.budget)}
+          <div class="pr-qactions">
+            <button class="btn btn-success btn-sm" onclick="prOpenDecision(${jsArg(p.id)}, 'approve')">✔ ${escapeHtml(prt('btn_approve'))}</button>
+            <button class="btn btn-danger-soft btn-sm" onclick="prOpenDecision(${jsArg(p.id)}, 'reject')">✖ ${escapeHtml(prt('btn_reject'))}</button>
+            <button class="btn btn-outline btn-sm" onclick="prOpenDetails(${jsArg(p.id)})">${escapeHtml(prt('btn_details'))}</button>
+          </div></div>`;
+      }).join('');
+    }
+
+    function renderPrLines(type) {
+      const k = type.toLowerCase();
+      const head = document.getElementById(`pr-${k}-lines-head`), body = document.getElementById(`pr-${k}-lines-body`), foot = document.getElementById(`pr-${k}-lines-foot`);
+      if (!head) return;
+      const isO = type === 'OPEX';
+      head.innerHTML = `<tr><th>${escapeHtml(prt('th_code'))}</th><th>${escapeHtml(prt('th_name'))}</th><th>${escapeHtml(prt('th_dept'))}</th>${isO ? '' : `<th>${escapeHtml(prt('th_region'))}</th>`}<th>${escapeHtml(prt('th_budget'))}</th><th>${escapeHtml(prt('th_actual'))}</th>${isO ? `<th>${escapeHtml(prt('th_po'))}</th>` : ''}<th>${escapeHtml(prt('th_appr'))}</th><th>${escapeHtml(prt('th_avail'))}</th><th>${escapeHtml(prt('th_pending'))}</th><th>${escapeHtml(prt('th_util'))}</th></tr>`;
+      const lines = prLines(type);
+      if (!lines.length) {
+        body.innerHTML = `<tr><td colspan="11" class="pr-empty">${escapeHtml(prt(isO ? 'opex_empty' : 'capex_empty'))}</td></tr>`;
+        foot.innerHTML = ''; return;
+      }
+      const t = { b: 0, a: 0, po: 0, ap: 0, av: 0, pe: 0 };
+      body.innerHTML = lines.map(l => {
+        const av = prAvail(type, l.id);
+        t.b += av.budget; t.a += av.actual; t.po += av.po; t.ap += av.approved; t.av += av.available; t.pe += av.pending;
+        return `<tr${av.available < 0 ? ' class="row-breach"' : ''}><td class="num">${escapeHtml(l.code)}</td><td dir="auto">${escapeHtml(l.name)}</td><td dir="auto">${escapeHtml(l.dept)}</td>${isO ? '' : `<td dir="auto">${escapeHtml(l.region)}</td>`}
+          <td class="num">${fmtMoney(av.budget)}</td><td class="num">${fmtMoney(av.actual)}</td>${isO ? `<td class="num">${fmtMoney(av.po)}</td>` : ''}<td class="num">${fmtMoney(av.approved)}</td>
+          <td class="num" style="color:${av.available < 0 ? 'var(--danger)' : 'var(--success)'}; font-weight:800;">${fmtMoney(av.available)}</td><td class="num">${av.pending ? fmtMoney(av.pending) : '—'}</td><td>${prUtilBar(av.used, av.budget)}</td></tr>`;
+      }).join('');
+      foot.innerHTML = `<tr><td colspan="${isO ? 3 : 4}">${escapeHtml(prt('total'))}</td><td class="num">${fmtMoney(t.b)}</td><td class="num">${fmtMoney(t.a)}</td>${isO ? `<td class="num">${fmtMoney(t.po)}</td>` : ''}<td class="num">${fmtMoney(t.ap)}</td><td class="num">${fmtMoney(t.av)}</td><td class="num">${fmtMoney(t.pe)}</td><td>${prUtilBar(t.a + t.po + t.ap, t.b)}</td></tr>`;
+    }
+
+    function renderPrBreakdowns(type) {
+      const k = type.toLowerCase();
+      const dh = document.getElementById(`pr-${k}-dept-head`), db = document.getElementById(`pr-${k}-dept-body`);
+      const rh = document.getElementById(`pr-${k}-region-head`), rb = document.getElementById(`pr-${k}-region-body`);
+      if (!dh) return;
+      const byDept = {};
+      prLines(type).forEach(l => {
+        const av = prAvail(type, l.id);
+        const d = l.dept || '—';
+        const o = byDept[d] || (byDept[d] = { b: 0, used: 0, avail: 0, pending: 0 });
+        o.b += av.budget; o.used += av.used; o.avail += av.available; o.pending += av.pending;
+      });
+      dh.innerHTML = `<tr><th>${escapeHtml(prt('th_dept'))}</th><th>${escapeHtml(prt('th_budget'))}</th><th>${escapeHtml(prt('th_avail'))}</th><th>${escapeHtml(prt('th_pending'))}</th><th>${escapeHtml(prt('th_util'))}</th></tr>`;
+      const dk = Object.keys(byDept).sort((a, b) => byDept[b].b - byDept[a].b);
+      db.innerHTML = dk.length ? dk.map(d => { const o = byDept[d]; return `<tr><td dir="auto">${escapeHtml(d)}</td><td class="num">${fmtMoney(o.b)}</td><td class="num" style="color:${o.avail < 0 ? 'var(--danger)' : 'inherit'}">${fmtMoney(o.avail)}</td><td class="num">${o.pending ? fmtMoney(o.pending) : '—'}</td><td>${prUtilBar(o.used, o.b)}</td></tr>`; }).join('')
+        : `<tr><td colspan="5" class="pr-empty">${escapeHtml(prt('no_rows'))}</td></tr>`;
+      const byReg = {};
+      prState.prs.filter(p => p.type === type && p.status !== 'rejected' && p.status !== 'cancelled').forEach(p => {
+        const r = prTxt(p.region) || '—';
+        const o = byReg[r] || (byReg[r] = { n: 0, pending: 0, approved: 0, converted: 0 });
+        o.n++; o[p.status] += Number(p.amount) || 0;
+      });
+      rh.innerHTML = `<tr><th>${escapeHtml(prt('th_region'))}</th><th>${escapeHtml(prt('th_count'))}</th><th>${escapeHtml(prt('st_pending'))}</th><th>${escapeHtml(prt('st_approved'))}</th><th>${escapeHtml(prt('st_converted'))}</th></tr>`;
+      const rk = Object.keys(byReg).sort((a, b) => (byReg[b].approved + byReg[b].pending) - (byReg[a].approved + byReg[a].pending));
+      rb.innerHTML = rk.length ? rk.map(r => { const o = byReg[r]; return `<tr><td dir="auto">${escapeHtml(r)}</td><td class="num">${o.n}</td><td class="num">${fmtMoney(o.pending)}</td><td class="num">${fmtMoney(o.approved)}</td><td class="num">${fmtMoney(o.converted)}</td></tr>`; }).join('')
+        : `<tr><td colspan="5" class="pr-empty">${escapeHtml(prt('no_rows'))}</td></tr>`;
+    }
+
+    function renderPrRegister(type) {
+      const k = type.toLowerCase();
+      const head = document.getElementById(`pr-${k}-reg-head`), body = document.getElementById(`pr-${k}-reg-body`), foot = document.getElementById(`pr-${k}-reg-foot`);
+      if (!head) return;
+      const fs = (document.getElementById(`pr-${k}-f-status`) || {}).value || 'ALL';
+      const fd = (document.getElementById(`pr-${k}-f-dept`) || {}).value || 'ALL';
+      const q = ((document.getElementById(`pr-${k}-f-q`) || {}).value || '').trim().toLowerCase();
+      head.innerHTML = `<tr><th>${escapeHtml(prt('th_no'))}</th><th>${escapeHtml(prt('th_date'))}</th><th>${escapeHtml(prt('th_dept'))}</th><th>${escapeHtml(prt('th_region'))}</th><th>${escapeHtml(prt('th_line'))}</th><th>${escapeHtml(prt('th_desc'))}</th><th>${escapeHtml(prt('th_amount'))}</th><th>${escapeHtml(prt('th_status'))}</th><th>${escapeHtml(prt('th_decision'))}</th><th>${escapeHtml(prt('th_avail_dec'))}</th><th>${escapeHtml(prt('th_actions'))}</th></tr>`;
+      const rows = prState.prs.filter(p => {
+        if (p.type !== type) return false;
+        if (fs !== 'ALL' && p.status !== fs) return false;
+        if (fd !== 'ALL' && prTxt(p.dept) !== fd) return false;
+        if (q) {
+          const hay = `${p.no} ${prTxt(p.desc)} ${prTxt(p.dept)} ${prTxt(p.region)} ${prLineLabel(type, p.lineId)} ${prTxt(p.requester)}`.toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
+      let tot = 0;
+      body.innerHTML = rows.length ? rows.map(p => {
+        tot += Number(p.amount) || 0;
+        const d = prLastDecision(p);
+        const isOver = d ? d.action === 'approved_over' : p.overAtSubmit;
+        const acts = [`<button class="btn btn-outline" onclick="prOpenDetails(${jsArg(p.id)})">${escapeHtml(prt('btn_details'))}</button>`];
+        if (p.status === 'pending') {
+          acts.push(`<button class="btn btn-success" onclick="prOpenDecision(${jsArg(p.id)}, 'approve')">${escapeHtml(prt('btn_approve'))}</button>`);
+          acts.push(`<button class="btn btn-danger-soft" onclick="prOpenDecision(${jsArg(p.id)}, 'reject')">${escapeHtml(prt('btn_reject'))}</button>`);
+          acts.push(`<button class="btn btn-outline" onclick="prOpenDecision(${jsArg(p.id)}, 'cancel')">${escapeHtml(prt('btn_withdraw'))}</button>`);
+        } else if (p.status === 'approved') {
+          acts.push(`<button class="btn btn-primary" onclick="prOpenDecision(${jsArg(p.id)}, 'convert')">${escapeHtml(prt('btn_convert'))}</button>`);
+          acts.push(`<button class="btn btn-outline" onclick="prOpenDecision(${jsArg(p.id)}, 'cancel')">${escapeHtml(prt('btn_cancel'))}</button>`);
+        }
+        return `<tr><td>${prNoTag(p.no)}</td><td class="num" style="white-space:nowrap;">${escapeHtml(p.date)}</td><td dir="auto">${escapeHtml(prTxt(p.dept))}</td><td dir="auto">${escapeHtml(prTxt(p.region))}</td>
+          <td dir="auto">${escapeHtml(prLineLabel(type, p.lineId))}</td><td dir="auto" style="max-width:280px; white-space:normal;">${escapeHtml(prTxt(p.desc))}</td>
+          <td class="num">${fmtMoney(p.amount)}</td><td><div class="pill-row">${prStatusPill(p.status)}${prVerify(p) ? '' : `<span class="pill pill-danger" title="${escapeHtml(prt('integrity_bad'))}">${escapeHtml(prt('broken'))}</span>`}${isOver ? `<span class="pill pill-danger">${escapeHtml(prt('over_flag'))}</span>` : ''}</div></td>
+          <td style="font-size:11.5px;">${d ? `<bdi>${escapeHtml(prTxt(d.by) || '—')}</bdi><br><span style="color:var(--text-light)">${escapeHtml(prFmtWhen(d.at))}</span>` : '—'}</td>
+          <td class="num">${d && d.snap ? fmtMoney(d.snap.available) : '—'}</td><td><div class="pr-acts">${acts.join('')}</div></td></tr>`;
+      }).join('') : `<tr><td colspan="11" class="pr-empty">${escapeHtml(prt('no_rows'))}</td></tr>`;
+      foot.innerHTML = rows.length ? `<tr><td colspan="6">${escapeHtml(prt('total'))} (${rows.length})</td><td class="num">${fmtMoney(tot)}</td><td colspan="4"></td></tr>` : '';
+    }
+
+    function renderPrCapexLines() {
+      const head = document.getElementById('pr-cl-head'), body = document.getElementById('pr-cl-body'), foot = document.getElementById('pr-cl-foot');
+      if (!head) return;
+      head.innerHTML = `<tr><th>${escapeHtml(prt('c_code'))}</th><th>${escapeHtml(prt('c_name'))}</th><th>${escapeHtml(prt('c_dept'))}</th><th>${escapeHtml(prt('c_region'))}</th><th>${escapeHtml(prt('c_budget'))}</th><th>${escapeHtml(prt('c_actual'))}</th><th>${escapeHtml(prt('th_avail'))}</th></tr>`;
+      const lines = prState.capexLines.slice().sort((a, b) => String(a.code).localeCompare(String(b.code)));
+      if (!lines.length) { body.innerHTML = `<tr><td colspan="7" class="pr-empty">${escapeHtml(prt('capex_empty'))}</td></tr>`; foot.innerHTML = ''; return; }
+      let tb = 0, ta = 0;
+      body.innerHTML = lines.map(l => {
+        const av = prAvail('CAPEX', l.id);
+        tb += av.budget; ta += av.actual;
+        return `<tr><td class="num">${escapeHtml(l.code)}</td><td dir="auto">${escapeHtml(prTxt(l.name))}</td><td dir="auto">${escapeHtml(prTxt(l.dept))}</td><td dir="auto">${escapeHtml(prTxt(l.region))}</td>
+          <td><input class="cell-input" style="width:110px;" value="${prRound(l.budget)}" onchange="prUpdateCapexField(${jsArg(l.id)}, 'budget', this.value)" /></td>
+          <td><input class="cell-input" style="width:110px;" value="${prRound(l.actual)}" onchange="prUpdateCapexField(${jsArg(l.id)}, 'actual', this.value)" /></td>
+          <td class="num" style="color:${av.available < 0 ? 'var(--danger)' : 'var(--success)'}; font-weight:800;">${fmtMoney(av.available)}</td></tr>`;
+      }).join('');
+      foot.innerHTML = `<tr><td colspan="4">${escapeHtml(prt('total'))}</td><td class="num">${fmtMoney(tb)}</td><td class="num">${fmtMoney(ta)}</td><td></td></tr>`;
+    }
+
+    // ---------------- Settings & CAPEX lines ----------------
+    function prSetControlVersion(v) {
+      const before = prState.settings.controlVersion;
+      if (before === v) return;
+      prState.settings.controlVersion = v;
+      prLog('control_version', `${before} -> ${v}`);
+      prPersist();
+      renderPrPagesNow();
+    }
+    function prAddCapexLine() {
+      const g = id => ((document.getElementById(id) || {}).value || '').trim();
+      const code = g('pr-cl-code'), name = g('pr-cl-name'), budget = parseAmount(g('pr-cl-budget')), actual = amountOrZero(g('pr-cl-actual'));
+      if (!code || !name || isNaN(budget) || budget < 0) return showToast('⚠️ ' + prt('err_line_code'));
+      const wasSample = prState.isSample;
+      prDropSampleIfNeeded();
+      if (prState.capexLines.some(l => String(l.code).toLowerCase() === code.toLowerCase())) return showToast('⚠️ ' + prt('err_line_dup', { c: code }));
+      prState.capexLines.push({ id: 'cl_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), code, name, dept: g('pr-cl-dept'), region: g('pr-cl-region'), budget: prRound(budget), actual: prRound(actual) });
+      prLog('capex_line_add', `${code}: budget=${prRound(budget)}; actual=${prRound(actual)}`);
+      prPersist();
+      ['pr-cl-code', 'pr-cl-name', 'pr-cl-budget', 'pr-cl-actual'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      showToast('✅ ' + prt('ok_line', { c: code }));
+      if (wasSample) prRebuildAll(); else renderPrPagesNow();
+    }
+    function prUpdateCapexField(id, field, val) {
+      const l = prState.capexLines.find(x => x.id === id);
+      if (!l) return;
+      const n = parseAmount(val);
+      if (isNaN(n) || n < 0) { renderPrCapexLines(); return showToast('⚠️ ' + prt('err_amount')); }
+      const before = Number(l[field]) || 0;
+      if (prRound(n) === prRound(before)) return;
+      l[field] = prRound(n);
+      prLog('capex_line_' + field, `${l.code}: ${before} -> ${l[field]}`);
+      prPersist();
+      renderPrPagesNow();
+    }
+
+    // ---------------- Decisions (approve / reject / invoiced / cancel) ----------------
+    let __prDecision = null;
+    function prCloseModal() { const m = document.getElementById('pr-modal'); if (m) m.style.display = 'none'; __prDecision = null; }
+    function prOpenModal(html) {
+      const m = document.getElementById('pr-modal');
+      document.getElementById('pr-modal-card').innerHTML = html;
+      m.style.display = 'flex';
+    }
+    function prKvHtml(p) {
+      const kv = (k, v) => `<dt>${escapeHtml(prt(k))}</dt><dd>${v}</dd>`;
+      return `<dl class="pr-kv">
+        ${kv('th_no', prNoTag(p.no))}${kv('th_date', `<span class="num">${escapeHtml(p.date)}</span>`)}
+        ${kv('th_dept', `<bdi>${escapeHtml(prTxt(p.dept))}</bdi>`)}${kv('th_region', `<bdi>${escapeHtml(prTxt(p.region) || '—')}</bdi>`)}
+        ${kv('th_line', `<bdi>${escapeHtml(prLineLabel(p.type, p.lineId))}</bdi>`)}${kv('th_req', `<bdi>${escapeHtml(prTxt(p.requester) || '—')}</bdi>`)}
+        ${kv('th_desc', `<span dir="auto">${escapeHtml(prTxt(p.desc))}</span>`)}${kv('th_amount', `<strong class="num">${fmtMoney(p.amount)}</strong>`)}
+        ${kv('th_status', prStatusPill(p.status))}
+        ${p.justification ? kv('m_just', `<span dir="auto">${escapeHtml(prTxt(p.justification))}</span>`) : ''}
+      </dl>`;
+    }
+    function prOpenDecision(id, action) {
+      const p = prState.prs.find(x => x.id === id);
+      if (!p) return;
+      const amount = Number(p.amount) || 0;
+      const av = prAvail(p.type, p.lineId, p.id);
+      const over = action === 'approve' && prVerdict(av, amount) === 'over';
+      const titleKey = action === 'approve' ? (over ? 'm_approve_over' : 'm_approve') : action === 'reject' ? 'm_reject' : action === 'convert' ? 'm_convert' : 'm_cancel';
+      const commentReq = over || action === 'reject' || action === 'cancel';
+      __prDecision = { id, action, over, commentReq };
+      const availBox = action === 'approve' ? (() => { const r = prAvailHtml(p.type, av, amount); return `<div class="pr-avail is-${r.verdict}" style="margin:0 0 12px;">${r.html}</div>`; })() : '';
+      const extra = action === 'convert'
+        ? (p.type === 'OPEX'
+          ? `<div class="info-banner" style="margin-bottom:10px;">${escapeHtml(prt('m_convert_opex'))}</div>`
+          : `<div class="form-group" style="margin-bottom:10px;"><label><input type="checkbox" id="pr-m-addactual" checked /> ${escapeHtml(prt('m_convert_capex_add'))}</label></div>
+             <div class="form-group" style="margin-bottom:10px;"><label>${escapeHtml(prt('m_amount_actual'))}</label><input class="form-control num" id="pr-m-actualamt" value="${prRound(amount)}" inputmode="decimal" /></div>`)
+        : '';
+      prOpenModal(`
+        <div class="card-header"><div class="card-title">${escapeHtml(prt(titleKey))}</div><button class="btn btn-outline btn-sm" onclick="prCloseModal()" aria-label="${escapeHtml(prt('m_close'))}">✖</button></div>
+        ${prKvHtml(p)}
+        ${availBox}
+        ${over ? `<div class="info-banner" style="border-inline-start-color:var(--danger); margin-bottom:10px;">${escapeHtml(prt('m_over_note', { v: fmtMoney(amount - Math.max(0, av.available)) }))}</div>` : ''}
+        ${extra}
+        <div class="form-group" style="margin-bottom:10px;"><label>${escapeHtml(prt('m_reviewer'))} <span class="pr-req">*</span></label><input class="form-control" id="pr-m-reviewer" dir="auto" value="${escapeHtml(prState.settings.reviewer || '')}" oninput="prCheckSod()" /></div>
+        <div id="pr-m-sod" style="display:none; color:var(--warning); font-weight:700; font-size:12px; margin-bottom:8px;">${escapeHtml(prt('m_sod'))}</div>
+        <div class="form-group" style="margin-bottom:12px;"><label id="pr-m-comment-lbl">${escapeHtml(prt(commentReq ? 'm_comment_req' : 'm_comment'))}</label><textarea class="form-control" id="pr-m-comment" dir="auto"></textarea></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn btn-outline" onclick="prCloseModal()">${escapeHtml(prt('m_close'))}</button>
+          <button class="btn ${action === 'reject' || action === 'cancel' ? 'btn-danger-soft' : 'btn-success'}" onclick="prConfirmDecision()">${escapeHtml(prt('m_confirm'))}</button>
+        </div>`);
+      prCheckSod();
+      const focusEl = document.getElementById(prState.settings.reviewer ? 'pr-m-comment' : 'pr-m-reviewer');
+      if (focusEl) focusEl.focus();
+    }
+    function prCheckSod() {
+      const d = __prDecision;
+      if (!d) return false;
+      const p = prState.prs.find(x => x.id === d.id);
+      const rv = ((document.getElementById('pr-m-reviewer') || {}).value || '').trim().toLowerCase();
+      const sod = !!(p && rv && prTxt(p.requester).trim().toLowerCase() === rv && (d.action === 'approve'));
+      const el = document.getElementById('pr-m-sod');
+      if (el) el.style.display = sod ? '' : 'none';
+      const lbl = document.getElementById('pr-m-comment-lbl');
+      if (lbl) lbl.textContent = prt(d.commentReq || sod ? 'm_comment_req' : 'm_comment');
+      return sod;
+    }
+    function prConfirmDecision() {
+      const d = __prDecision;
+      if (!d) return;
+      const p = prState.prs.find(x => x.id === d.id);
+      if (!p) return prCloseModal();
+      const reviewer = ((document.getElementById('pr-m-reviewer') || {}).value || '').trim();
+      const comment = ((document.getElementById('pr-m-comment') || {}).value || '').trim();
+      if (!reviewer) return showToast('⚠️ ' + prt('err_reviewer'));
+      if ((d.commentReq || prCheckSod()) && !comment) return showToast('⚠️ ' + prt('err_comment'));
+      // Re-check state and availability at the moment of signing
+      const allowed = { approve: ['pending'], reject: ['pending'], convert: ['approved'], cancel: ['pending', 'approved'] }[d.action] || [];
+      if (allowed.indexOf(p.status) < 0) return prCloseModal();
+      const av = prAvail(p.type, p.lineId, p.id);
+      const amount = Number(p.amount) || 0;
+      const overNow = d.action === 'approve' && prVerdict(av, amount) === 'over';
+      if (overNow && !comment) return showToast('⚠️ ' + prt('err_comment'));
+      prState.settings.reviewer = reviewer;
+      const entry = { by: reviewer, comment, snap: prSnap(av) };
+      if (d.action === 'approve') { p.status = 'approved'; entry.action = overNow ? 'approved_over' : 'approved'; }
+      else if (d.action === 'reject') { p.status = 'rejected'; entry.action = 'rejected'; }
+      else if (d.action === 'cancel') { p.status = 'cancelled'; entry.action = 'cancelled'; }
+      else if (d.action === 'convert') {
+        p.status = 'converted'; entry.action = 'converted';
+        if (p.type === 'CAPEX') {
+          const add = document.getElementById('pr-m-addactual');
+          const amt = parseAmount((document.getElementById('pr-m-actualamt') || {}).value || '');
+          if (add && add.checked) {
+            if (isNaN(amt) || amt < 0) return showToast('⚠️ ' + prt('err_amount'));
+            const l = prState.capexLines.find(x => x.id === p.lineId);
+            if (l) { const b = Number(l.actual) || 0; l.actual = prRound(b + amt); prLog('capex_line_actual', `${l.code}: ${b} -> ${l.actual} (${p.no})`); }
+            entry.amount = prRound(amt);
+          }
+        }
+      }
+      prAddHistory(p, entry);
+      prPersist();
+      prCloseModal();
+      showToast('✅ ' + prt('ok_decision', { no: p.no }));
+      renderPrPagesNow();
+    }
+
+    function prOpenDetails(id) {
+      const p = prState.prs.find(x => x.id === id);
+      if (!p) return;
+      const ok = prVerify(p);
+      const items = p.history.map(e => `<li><div><strong>${escapeHtml(prt('h_' + e.action))}</strong>${e.by ? ' · <bdi>' + escapeHtml(prTxt(e.by)) + '</bdi>' : ''}</div>
+        <div class="when">${escapeHtml(prFmtWhen(e.at))}${e.snap ? ` · ${escapeHtml(prt('av_avail'))}: <span class="num">${fmtMoney(e.snap.available)}</span>` : ''}${e.amount !== undefined ? ` · ${escapeHtml(prt('m_amount_actual'))}: <span class="num">${fmtMoney(e.amount)}</span>` : ''}</div>
+        ${e.comment ? `<div dir="auto">${escapeHtml(prTxt(e.comment))}</div>` : ''}</li>`).join('');
+      prOpenModal(`
+        <div class="card-header"><div class="card-title">${escapeHtml(prt('m_details'))}</div><button class="btn btn-outline btn-sm" onclick="prCloseModal()">✖</button></div>
+        ${prKvHtml(p)}
+        <div class="card-title" style="font-size:13px;">${escapeHtml(prt('m_hist'))}</div>
+        <ul class="pr-timeline">${items}</ul>
+        <div class="pr-integrity" style="color:${ok ? 'var(--success)' : 'var(--danger)'}">${escapeHtml(prt(ok ? 'integrity_ok' : 'integrity_bad'))}</div>`);
+    }
+
+    // ---------------- Excel import / export ----------------
+    const PR_COLS = {
+      no: ['pr no', 'pr number', 'pr', 'request no', 'request number', 'رقم الطلب', 'رقم طلب الشراء'],
+      date: ['date', 'request date', 'pr date', 'تاريخ الطلب', 'التاريخ'],
+      type: ['type', 'pr type', 'opex/capex', 'النوع', 'نوع الطلب'],
+      dept: ['department', 'requesting department', 'dept', 'القسم الطالب', 'القسم', 'الإدارة'],
+      region: ['region', 'branch', 'location', 'المنطقة', 'الفرع', 'الموقع'],
+      line: ['budget line', 'account', 'account no', 'account number', 'gl account', 'line code', 'بند الموازنة', 'رقم الحساب', 'الحساب', 'رمز البند', 'البند'],
+      amount: ['amount', 'requested amount', 'value', 'المبلغ المطلوب', 'المبلغ', 'القيمة'],
+      desc: ['description', 'details', 'purpose', 'وصف الطلب', 'الوصف', 'البيان'],
+      requester: ['requested by', 'requester', 'مقدم الطلب', 'مقدّم الطلب', 'الطالب']
+    };
+    const CL_COLS = {
+      code: ['line code', 'code', 'project code', 'رمز البند', 'الرمز'],
+      name: ['line name', 'name', 'project', 'project name', 'اسم البند', 'اسم المشروع', 'البند'],
+      dept: ['department', 'dept', 'القسم', 'الإدارة'],
+      region: ['region', 'branch', 'المنطقة', 'الفرع'],
+      budget: ['budget', 'capex budget', 'annual budget', 'الموازنة', 'الميزانية'],
+      actual: ['actual', 'actual to date', 'spent', 'الفعلي', 'المصروف']
+    };
+    function prNormHeader(h) { return normalizeDigits(String(h || '')).replace(/[ً-ْـ]/g, '').replace(/[_\-\/.:*()]+/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase(); }
+    function prMapColumns(headers, spec) {
+      const map = {};
+      const norm = headers.map(prNormHeader);
+      Object.keys(spec).forEach(key => {
+        const kws = spec[key].map(prNormHeader);
+        let idx = -1;
+        for (const kw of kws) { idx = norm.findIndex((h, i) => h === kw && Object.values(map).indexOf(headers[i]) < 0); if (idx >= 0) break; }
+        if (idx < 0) for (const kw of kws) {
+          idx = norm.findIndex((h, i) => Object.values(map).indexOf(headers[i]) < 0 && (/[؀-ۿ]/.test(kw) ? h.indexOf(kw) >= 0 : (' ' + h + ' ').indexOf(' ' + kw + ' ') >= 0));
+          if (idx >= 0) break;
+        }
+        if (idx >= 0) map[key] = headers[idx];
+      });
+      return map;
+    }
+    function prCellDate(v) {
+      if (v instanceof Date && !isNaN(v)) return `${v.getFullYear()}-${String(v.getMonth() + 1).padStart(2, '0')}-${String(v.getDate()).padStart(2, '0')}`;
+      if (typeof v === 'number' && v > 20000 && v < 80000) { const d = new Date(Math.round((v - 25569) * 86400000)); return d.toISOString().slice(0, 10); }
+      const s = normalizeDigits(String(v || '')).trim();
+      let m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+      if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+      m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+      if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; // day/month/year
+      return '';
+    }
+    function prResolveLine(type, raw) {
+      const s = normalizeDigits(String(raw === undefined || raw === null ? '' : raw)).trim();
+      if (!s) return null;
+      const lines = prLines(type);
+      const lo = s.toLowerCase();
+      let hit = lines.find(l => String(l.code).toLowerCase() === lo);
+      if (!hit) { const first = lo.split(/[\s·\-–]+/)[0]; hit = lines.find(l => String(l.code).toLowerCase() === first); }
+      if (!hit) { const byName = lines.filter(l => String(l.name).toLowerCase() === lo); if (byName.length === 1) hit = byName[0]; }
+      return hit ? hit.id : null;
+    }
+    function prImportPRs(type, event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      readExcelOrCsvFile(file, rows => {
+        if (!rows || !rows.length) return showToast('⚠️ ' + prt('err_file'));
+        const map = prMapColumns(Object.keys(rows[0]), PR_COLS);
+        const wasSample = prState.isSample;
+        prDropSampleIfNeeded();
+        const existing = new Set(prState.prs.map(p => String(p.no).toLowerCase()));
+        const skipped = [];
+        let okN = 0, okSum = 0;
+        rows.forEach((r, i) => {
+          const rowNo = i + 2;
+          const get = k => map[k] !== undefined ? r[map[k]] : '';
+          const rt = String(get('type') || '').trim().toUpperCase();
+          if (rt && (rt.indexOf('CAPEX') >= 0 || rt.indexOf('رأسمال') >= 0) !== (type === 'CAPEX')) return skipped.push([rowNo, prt('r_type')]);
+          const amount = parseAmount(get('amount'));
+          if (isNaN(amount) || amount <= 0) return skipped.push([rowNo, prt('r_amount')]);
+          const lineId = prResolveLine(type, get('line'));
+          if (!lineId) return skipped.push([rowNo, `${prt('r_line')}: ${String(get('line') || '—')}`]);
+          const desc = String(get('desc') || '').trim();
+          if (!desc) return skipped.push([rowNo, prt('r_desc')]);
+          let no = String(get('no') || '').trim();
+          if (no && existing.has(no.toLowerCase())) return skipped.push([rowNo, `${prt('r_dup')}: ${no}`]);
+          if (!no) no = prNextNo(type);
+          existing.add(no.toLowerCase());
+          const info = prLineInfo(type, lineId);
+          const av = prAvail(type, lineId);
+          const pr = {
+            id: prNewId(), no, type, date: prCellDate(get('date')) || prTodayISO(), dept: String(get('dept') || '').trim() || (info ? info.dept : ''),
+            region: String(get('region') || '').trim() || (info ? info.region : ''), lineId, amount: prRound(amount), desc,
+            requester: String(get('requester') || '').trim(), justification: '', status: 'pending', overAtSubmit: prVerdict(av, amount) === 'over',
+            createdAt: new Date().toISOString(), history: []
+          };
+          prAddHistory(pr, { action: 'imported', by: pr.requester, comment: file.name, snap: prSnap(av) });
+          prState.prs.push(pr);
+          okN++; okSum += pr.amount;
+        });
+        prLog('pr_import', `${type}: ${file.name}; read=${rows.length}; imported=${okN}; sum=${prRound(okSum)}; rejected=${skipped.length}`);
+        prPersist();
+        if (wasSample) prRebuildAll(); else renderPrPagesNow();
+        prShowImportSummary(prt('imp_title'), [[prt('imp_read'), rows.length], [prt('imp_ok'), okN], [prt('imp_sum'), fmtMoney(okSum)], [prt('imp_skip'), skipped.length]], skipped, prt('imp_note'));
+      });
+    }
+    function prShowImportSummary(title, kv, skipped, note) {
+      prOpenModal(`
+        <div class="card-header"><div class="card-title">📥 ${escapeHtml(title)}</div><button class="btn btn-outline btn-sm" onclick="prCloseModal()">✖</button></div>
+        <div class="pr-import-summary">
+          <dl class="pr-kv">${kv.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd class="num">${escapeHtml(String(v))}</dd>`).join('')}</dl>
+          ${note ? `<div class="info-banner">${escapeHtml(note)}</div>` : ''}
+          ${skipped.length ? `<div class="table-wrapper" style="max-height:260px;"><table><thead><tr><th>${escapeHtml(prt('imp_row'))}</th><th>${escapeHtml(prt('imp_reason'))}</th></tr></thead><tbody>${skipped.slice(0, 500).map(([n, why]) => `<tr><td class="num">${n}</td><td dir="auto">${escapeHtml(why)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:12px;"><button class="btn btn-primary" onclick="prCloseModal()">${escapeHtml(prt('m_close'))}</button></div>`);
+    }
+    function prImportCapexLines(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      readExcelOrCsvFile(file, rows => {
+        if (!rows || !rows.length) return showToast('⚠️ ' + prt('err_file'));
+        const map = prMapColumns(Object.keys(rows[0]), CL_COLS);
+        const wasSample = prState.isSample;
+        prDropSampleIfNeeded();
+        const skipped = [];
+        let added = 0, updated = 0;
+        rows.forEach((r, i) => {
+          const get = k => map[k] !== undefined ? r[map[k]] : '';
+          const code = normalizeDigits(String(get('code') || '')).trim();
+          if (!code) return skipped.push([i + 2, prt('r_code')]);
+          const budget = parseAmount(get('budget'));
+          if (isNaN(budget) || budget < 0) return skipped.push([i + 2, prt('r_budget')]);
+          const actual = amountOrZero(get('actual'));
+          const ex = prState.capexLines.find(l => String(l.code).toLowerCase() === code.toLowerCase());
+          const name = String(get('name') || '').trim() || code;
+          if (ex) {
+            prLog('capex_line_update', `${code}: budget ${ex.budget} -> ${prRound(budget)}; actual ${ex.actual} -> ${prRound(actual)} (${file.name})`);
+            Object.assign(ex, { name, dept: String(get('dept') || '').trim() || prTxt(ex.dept), region: String(get('region') || '').trim() || prTxt(ex.region), budget: prRound(budget), actual: prRound(actual) });
+            updated++;
+          } else {
+            prState.capexLines.push({ id: 'cl_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + i, code, name, dept: String(get('dept') || '').trim(), region: String(get('region') || '').trim(), budget: prRound(budget), actual: prRound(actual) });
+            added++;
+          }
+        });
+        prLog('capex_line_import', `${file.name}; read=${rows.length}; new=${added}; updated=${updated}; rejected=${skipped.length}`);
+        prPersist();
+        if (wasSample) prRebuildAll(); else renderPrPagesNow();
+        prShowImportSummary(prt('cimp_title'), [[prt('imp_read'), rows.length], [prt('cimp_ok'), added], [prt('cimp_upd'), updated], [prt('imp_skip'), skipped.length]], skipped, '');
+      });
+    }
+    function prColHeaders() {
+      return {
+        no: prt('th_no'), date: prt('th_date'), type: prt('x_type'), dept: prt('f_dept'), region: prt('f_region'), line: prt('th_line'),
+        amount: prt('f_amount'), desc: prt('th_desc'), requester: prt('f_requester')
+      };
+    }
+    function prDownloadTemplate(type) {
+      const h = prColHeaders();
+      const ar = currentLang === 'ar';
+      const lines = prLines(type);
+      const l1 = lines[0] || { code: type === 'CAPEX' ? 'CAP-01' : '5101', dept: ar ? 'العمليات' : 'Operations' };
+      const l2 = lines[1] || l1;
+      const rows = [
+        { [h.no]: '', [h.date]: prTodayISO(), [h.type]: type, [h.dept]: l1.dept || '', [h.region]: ar ? 'بغداد' : 'Baghdad', [h.line]: l1.code, [h.amount]: 2500, [h.desc]: ar ? 'قطع غيار للصيانة الدورية' : 'Spare parts for scheduled maintenance', [h.requester]: ar ? 'أحمد علي' : 'Ahmed Ali' },
+        { [h.no]: '', [h.date]: prTodayISO(), [h.type]: type, [h.dept]: l2.dept || '', [h.region]: ar ? 'البصرة' : 'Basra', [h.line]: l2.code, [h.amount]: 4000, [h.desc]: ar ? 'تجديد اشتراك سنوي' : 'Annual subscription renewal', [h.requester]: ar ? 'سارة حسن' : 'Sara Hassan' }
+      ];
+      const wb = xlBook();
+      XLSX.utils.book_append_sheet(wb, xlSheet(rows), type === 'CAPEX' ? 'CAPEX PRs' : 'OPEX PRs');
+      XLSX.writeFile(wb, `Template_PR_${type}.xlsx`);
+    }
+    function prDownloadCapexTemplate() {
+      const ar = currentLang === 'ar';
+      const rows = [
+        { [prt('c_code')]: 'CAP-01', [prt('c_name')]: ar ? 'مولدات احتياطية للمواقع' : 'Standby generators for sites', [prt('c_dept')]: ar ? 'العمليات' : 'Operations', [prt('c_region')]: ar ? 'بغداد' : 'Baghdad', [prt('c_budget')]: 250000, [prt('c_actual')]: 0 },
+        { [prt('c_code')]: 'CAP-02', [prt('c_name')]: ar ? 'خوادم مركز البيانات' : 'Data centre servers', [prt('c_dept')]: ar ? 'تقنية المعلومات' : 'IT', [prt('c_region')]: ar ? 'أربيل' : 'Erbil', [prt('c_budget')]: 180000, [prt('c_actual')]: 0 }
+      ];
+      const wb = xlBook();
+      XLSX.utils.book_append_sheet(wb, xlSheet(rows), 'CAPEX lines');
+      XLSX.writeFile(wb, 'Template_CAPEX_Lines.xlsx');
+    }
+    function prExportExcel() {
+      const wb = xlBook();
+      const h = prColHeaders();
+      const reg = prState.prs.slice().sort((a, b) => (a.type + a.date + a.no).localeCompare(b.type + b.date + b.no)).map(p => {
+        const d = prLastDecision(p);
+        const info = prLineInfo(p.type, p.lineId);
+        return {
+          [h.no]: p.no, [h.type]: p.type, [h.date]: p.date, [h.dept]: prTxt(p.dept), [h.region]: prTxt(p.region),
+          [prt('th_code')]: info ? info.code : p.lineId, [prt('th_name')]: info ? info.name : '', [h.desc]: prTxt(p.desc), [h.requester]: prTxt(p.requester),
+          [h.amount]: prRound(p.amount), [prt('th_status')]: prt('st_' + p.status),
+          [prt('x_over')]: (d ? d.action === 'approved_over' : p.overAtSubmit) ? prt('yes') : prt('no'), [prt('x_just')]: prTxt(p.justification),
+          [prt('x_submitted_at')]: prFmtWhen(p.createdAt), [prt('x_dec_by')]: d ? prTxt(d.by) : '', [prt('x_dec_at')]: d ? prFmtWhen(d.at) : '',
+          [prt('x_dec_comment')]: d ? prTxt(d.comment) : '', [prt('th_avail_dec')]: d && d.snap ? d.snap.available : '',
+          [prt('x_integrity')]: prVerify(p) ? prt('ok') : prt('broken')
+        };
+      });
+      XLSX.utils.book_append_sheet(wb, xlSheet(reg.length ? reg : [{ [h.no]: '' }]), prt('x_register').slice(0, 31));
+      ['OPEX', 'CAPEX'].forEach(type => {
+        const rows = prLines(type).map(l => {
+          const av = prAvail(type, l.id);
+          const o = { [prt('th_code')]: l.code, [prt('th_name')]: l.name, [prt('th_dept')]: l.dept };
+          if (type === 'CAPEX') o[prt('th_region')] = l.region;
+          o[prt('th_budget')] = prRound(av.budget); o[prt('th_actual')] = prRound(av.actual);
+          if (type === 'OPEX') o[prt('th_po')] = prRound(av.po);
+          o[prt('th_appr')] = prRound(av.approved); o[prt('th_avail')] = prRound(av.available); o[prt('th_pending')] = prRound(av.pending);
+          o[prt('th_util')] = av.budget > 0 ? Math.round((av.used / av.budget) * 1000) / 10 + '%' : '';
+          return o;
+        });
+        XLSX.utils.book_append_sheet(wb, xlSheet(rows.length ? rows : [{ [prt('th_code')]: '' }]), prt(type === 'OPEX' ? 'x_opex' : 'x_capex').slice(0, 31));
+      });
+      const audit = [];
+      prState.prs.forEach(p => p.history.forEach(e => audit.push({
+        _at: e.at, [h.no]: p.no, [h.type]: p.type, [prt('x_at')]: prFmtWhen(e.at), [prt('x_action')]: prt('h_' + e.action), [prt('x_by')]: prTxt(e.by),
+        [prt('x_comment')]: prTxt(e.comment), [prt('th_avail_dec')]: e.snap ? e.snap.available : '', [prt('x_hash')]: e.h
+      })));
+      prState.log.forEach(e => audit.push({ _at: e.at, [h.no]: '', [h.type]: '', [prt('x_at')]: prFmtWhen(e.at), [prt('x_action')]: e.action, [prt('x_by')]: e.by, [prt('x_comment')]: e.detail, [prt('th_avail_dec')]: '', [prt('x_hash')]: '' }));
+      audit.sort((a, b) => String(a._at).localeCompare(String(b._at)));
+      audit.forEach(r => delete r._at);
+      XLSX.utils.book_append_sheet(wb, xlSheet(audit.length ? audit : [{ [h.no]: '' }]), prt('x_audit').slice(0, 31));
+      XLSX.writeFile(wb, `FPA_PR_Approvals_${prTodayISO()}.xlsx`);
+      showToast('✅ ' + prt('ok_export'));
+    }
+
+    // ---------------- Sample requests (demo only) ----------------
+    function prSampleState() {
+      const s = prEmptyState();
+      s.isSample = true;
+      const yr = 2026;
+      const B = (ar, en) => ({ ar, en });
+      s.capexLines = [
+        { id: 'cl_s1', code: 'CAP-01', name: B('مولدات احتياطية للمواقع', 'Standby generators for sites'), dept: B('العمليات', 'Operations'), region: B('بغداد', 'Baghdad'), budget: 250000, actual: 92000 },
+        { id: 'cl_s2', code: 'CAP-02', name: B('خوادم مركز البيانات', 'Data centre servers'), dept: B('تقنية المعلومات', 'IT'), region: B('أربيل', 'Erbil'), budget: 180000, actual: 40000 },
+        { id: 'cl_s3', code: 'CAP-03', name: B('مركبات التوزيع', 'Distribution vehicles'), dept: B('سلسلة الإمداد', 'Supply Chain'), region: B('البصرة', 'Basra'), budget: 120000, actual: 0 }
+      ];
+      const mk = (no, type, date, dept, region, lineId, amount, desc, requester, steps) => {
+        const p = { id: 'pr_s_' + no, no, type, date, dept, region, lineId, amount, desc, requester, justification: '', status: 'pending', overAtSubmit: false, createdAt: `${date}T08:00:00.000Z`, history: [] };
+        steps.forEach(st => {
+          const e = { at: st.at, action: st.action, by: st.by, comment: st.comment || '', snap: st.snap || null };
+          const prev = p.history.length ? p.history[p.history.length - 1].h : '';
+          e.h = prEntryHash(p, e, prev);
+          p.history.push(e);
+          if (st.action === 'approved' || st.action === 'approved_over') p.status = 'approved';
+          else if (st.action !== 'submitted') p.status = st.action;
+        });
+        return p;
+      };
+      const ops = B('العمليات', 'Operations'), it = B('تقنية المعلومات', 'IT'), com = B('التجارية', 'Commercial'), sc = B('سلسلة الإمداد', 'Supply Chain');
+      const bgd = B('بغداد', 'Baghdad'), bsr = B('البصرة', 'Basra'), erb = B('أربيل', 'Erbil');
+      const rev = B('مراقب الموازنة', 'Budget Controller');
+      s.prs = [
+        mk(`PR-${yr}-0001`, 'OPEX', `${yr}-11-18`, B('المالية والقانونية', 'Finance & Legal'), bgd, '5405', 6200, B('مراجعة قانونية لعقود الموردين', 'Legal review of supplier contracts'), B('نور الهدى سالم', 'Noor Salem'),
+          [{ at: `${yr}-11-18T08:00:00.000Z`, action: 'submitted', by: B('نور الهدى سالم', 'Noor Salem') }, { at: `${yr}-11-19T10:30:00.000Z`, action: 'approved', by: rev, comment: B('ضمن الموازنة', 'Within budget') }]),
+        mk(`PR-${yr}-0002`, 'OPEX', `${yr}-11-25`, it, erb, '5102', 9800, B('رخص مستخدمين إضافية لنظام ERP', 'Additional ERP user licences'), B('سارة حسن', 'Sara Hassan'),
+          [{ at: `${yr}-11-25T08:00:00.000Z`, action: 'submitted', by: B('سارة حسن', 'Sara Hassan') }, { at: `${yr}-11-26T09:00:00.000Z`, action: 'approved', by: rev }, { at: `${yr}-12-05T12:00:00.000Z`, action: 'converted', by: rev, comment: B('الفاتورة INV-7781 مرحّلة', 'Invoice INV-7781 posted') }]),
+        mk(`PR-${yr}-0003`, 'OPEX', `${yr}-12-02`, com, bsr, '5301', 15000, B('جناح في معرض البصرة التجاري', 'Stand at the Basra trade fair'), B('مصطفى جواد', 'Mustafa Jawad'),
+          [{ at: `${yr}-12-02T08:00:00.000Z`, action: 'submitted', by: B('مصطفى جواد', 'Mustafa Jawad') }, { at: `${yr}-12-03T11:00:00.000Z`, action: 'rejected', by: rev, comment: B('يُعاد تقديمه ضمن موازنة السنة القادمة', 'Resubmit under next year\'s budget') }]),
+        mk(`PR-${yr}-0004`, 'OPEX', `${yr}-12-08`, ops, bgd, '5204', 7400, B('وقود المولدات لشهر كانون الأول', 'Generator fuel for December'), B('علي كريم', 'Ali Kareem'),
+          [{ at: `${yr}-12-08T08:00:00.000Z`, action: 'submitted', by: B('علي كريم', 'Ali Kareem') }]),
+        mk(`PR-${yr}-0005`, 'OPEX', `${yr}-12-10`, sc, bsr, '5509', 3900, B('شحن جوي عاجل لقطع غيار', 'Urgent air freight for spare parts'), B('زينب عباس', 'Zainab Abbas'),
+          [{ at: `${yr}-12-10T08:00:00.000Z`, action: 'submitted', by: B('زينب عباس', 'Zainab Abbas') }]),
+        mk(`CPR-${yr}-0001`, 'CAPEX', `${yr}-11-20`, ops, bgd, 'cl_s1', 85000, B('مولد 500 KVA لموقع الدورة', '500 KVA generator for the Dora site'), B('علي كريم', 'Ali Kareem'),
+          [{ at: `${yr}-11-20T08:00:00.000Z`, action: 'submitted', by: B('علي كريم', 'Ali Kareem') }, { at: `${yr}-11-22T10:00:00.000Z`, action: 'approved', by: rev }]),
+        mk(`CPR-${yr}-0002`, 'CAPEX', `${yr}-12-09`, it, erb, 'cl_s2', 155000, B('خوادم وتخزين لمركز البيانات الثانوي', 'Servers and storage for the secondary data centre'), B('سارة حسن', 'Sara Hassan'),
+          [{ at: `${yr}-12-09T08:00:00.000Z`, action: 'submitted', by: B('سارة حسن', 'Sara Hassan'), comment: B('تأخير المشروع يرفع مخاطر توقف الأنظمة', 'Delay raises the risk of system downtime') }])
+      ];
+      s.prs[6].justification = B('تأخير المشروع يرفع مخاطر توقف الأنظمة', 'Delay raises the risk of system downtime');
+      s.prs[6].overAtSubmit = true;
+      return s;
+    }
+
+    let prState = prLoadState();
+
     // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       initFloatingTooltips();
       initOverviewInteractions();
       initFrozenColumns();
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') prCloseModal(); });
       applyLanguageUI();
       loadSampleData();
       // Deep link to a tab, e.g. FPA_Budget_And_GL_Analyzer.html#tab-dashboard
