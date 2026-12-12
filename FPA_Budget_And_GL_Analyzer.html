@@ -580,6 +580,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       .pr-toolbar { width: 100%; }
       .pr-modal { padding: 8px; }
     }
+    .backup-bar { background: #eff6ff; border-color: #bfdbfe; border-inline-start-color: var(--primary); color: #1e3a8a; }
+    .backup-bar strong { color: #172554; }
   </style>
 </head>
 <body>
@@ -653,6 +655,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   <!-- Main Content -->
   <main class="main-container">
     <div id="sample-data-bar" class="sample-bar" style="display:none;"></div>
+    <div id="backup-bar" class="sample-bar backup-bar" style="display:none;"></div>
 
     <!-- ==========================================
          TAB 1: DATA IMPORT & SETUP
@@ -2005,6 +2008,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       if (!Array.isArray(appState.changeLog)) appState.changeLog = [];
       appState.changeLog.push(Object.assign({ at: new Date().toISOString(), action }, fields));
       if (appState.changeLog.length > 5000) appState.changeLog.splice(0, appState.changeLog.length - 5000);
+      if (typeof scheduleAutosave === 'function') scheduleAutosave();
     }
 
     // ---------------- Approved (frozen) forecast versions ----------------
@@ -4599,6 +4603,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       renderNextYearTable();
       renderOverview();
       renderPrPages();
+      renderBackupBar();
+      scheduleAutosave();
     }
 
     function populateFilterDropdowns() {
@@ -5145,9 +5151,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'FPA_Budget_Project.json';
+      a.download = `FPA_Budget_Project_${prTodayISO()}.json`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setBackupMeta({ lastBackupAt: new Date().toISOString(), snoozeUntil: null });
+      renderBackupBar();
+      showToast(ast('saved'));
     }
 
     function loadProjectJSON(event) {
@@ -5166,6 +5175,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             if (!appState.forecastFreeze || typeof appState.forecastFreeze !== 'object') appState.forecastFreeze = {};
             recalculateNextYearProposals(false);
             refreshAllViews();
+            // The opened file is itself a backup of what is now on screen
+            setBackupMeta({ lastBackupAt: new Date().toISOString(), snoozeUntil: null });
             showToast(currentLang === 'ar' ? 'تم استرجاع ملف المشروع بنجاح' : 'Project loaded successfully');
           }
         } catch (err) {
@@ -6755,6 +6766,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     }
     function prPersist() {
       try { if (window.localStorage) localStorage.setItem(PR_STORE_KEY, JSON.stringify(prState)); } catch (e) { /* quota or blocked */ }
+      if (typeof scheduleAutosave === 'function') scheduleAutosave();
     }
     function prLog(action, detail) {
       prState.log.push({ at: new Date().toISOString(), action, by: prState.settings.reviewer || '', detail: detail || '' });
@@ -7775,6 +7787,131 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     let prState = prLoadState();
 
+
+    // ============================================================================
+    // 21. AUTOMATIC SAVE IN THIS BROWSER & BACKUP REMINDER
+    // ----------------------------------------------------------------------------
+    // Budget, actuals, forecasts, notes and settings are saved automatically in this browser
+    // (localStorage) after every change and restored when the file is opened again.
+    // The browser copy is not a backup: it is lost if browser data is cleared or another
+    // browser/computer is used. A reminder asks for a "Save Project" backup file when there are
+    // changes since the last backup and that backup is older than one day (or was never taken).
+    // ============================================================================
+    const APP_STORE_KEY = 'fpa_app_state_v1';
+    const BACKUP_META_KEY = 'fpa_backup_meta_v1';
+    const BACKUP_REMIND_MS = 24 * 3600 * 1000;
+    let __autosaveTimer = null;
+    let __autosaveFailed = false;
+    let __autosaveReady = false; // no saving until the start-up data is in place
+    const AS = {
+      ar: {
+        never: '<strong>لم تُحفظ نسخة احتياطية بعد.</strong> بياناتك محفوظة تلقائياً في هذا المتصفح فقط، وتضيع إذا مُسحت بيانات المتصفح أو فُتح الملف من جهاز آخر.',
+        old: '<strong>آخر نسخة احتياطية: {when}.</strong> توجد تعديلات بعدها. بياناتك محفوظة تلقائياً في هذا المتصفح، لكن النسخة الاحتياطية هي ما يحميها فعلاً.',
+        failed: '<strong>تعذّر الحفظ التلقائي في المتصفح</strong> (حجم البيانات أكبر من سعة المتصفح). احفظ المشروع الآن، وعند الفتح لاحقاً استخدم «فتح مشروع».',
+        btn: '💾 حفظ نسخة احتياطية الآن', later: 'لاحقاً',
+        restored: '✅ تم استرجاع آخر عمل محفوظ تلقائياً ({when}).',
+        saved: '✅ تم حفظ النسخة الاحتياطية.'
+      },
+      en: {
+        never: '<strong>No backup saved yet.</strong> Your data is saved automatically in this browser only, and is lost if browser data is cleared or the file is opened on another computer.',
+        old: '<strong>Last backup: {when}.</strong> There are changes since then. Your data is saved automatically in this browser, but the backup file is what really protects it.',
+        failed: '<strong>Automatic saving in the browser failed</strong> (the data is larger than the browser allows). Save the project now, and use "Open Project" next time.',
+        btn: '💾 Save backup now', later: 'Later',
+        restored: '✅ Your last work was restored (saved automatically {when}).',
+        saved: '✅ Backup saved.'
+      }
+    };
+    function ast(k, vars) {
+      let s = (AS[currentLang] && AS[currentLang][k]) || AS.en[k] || k;
+      if (vars) Object.keys(vars).forEach(v => { s = s.split('{' + v + '}').join(vars[v]); });
+      return s;
+    }
+    function backupMeta() {
+      try { return JSON.parse(localStorage.getItem(BACKUP_META_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function setBackupMeta(patch) {
+      try { localStorage.setItem(BACKUP_META_KEY, JSON.stringify(Object.assign(backupMeta(), patch))); } catch (e) { /* storage blocked */ }
+    }
+    function hasRealWork() {
+      return (!appState.isReferenceModel && (Object.keys(appState.accounts).length > 0 || appState.glTransactions.length > 0)) ||
+        (!prState.isSample && (prState.prs.length > 0 || prState.capexLines.length > 0));
+    }
+    // Called after every change (views refresh, audit-log entries, PR changes)
+    function scheduleAutosave() {
+      if (!__autosaveReady) return;
+      clearTimeout(__autosaveTimer);
+      __autosaveTimer = setTimeout(autosaveNow, 400);
+    }
+    function autosaveNow() {
+      __autosaveTimer = null;
+      try {
+        localStorage.setItem(APP_STORE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), lang: currentLang, state: appState }));
+        __autosaveFailed = false;
+      } catch (e) {
+        // Never leave an older copy behind that could be restored instead of the current data
+        try { localStorage.removeItem(APP_STORE_KEY); } catch (e2) { /* ignore */ }
+        __autosaveFailed = true;
+      }
+      if (hasRealWork()) {
+        const sig = (appState.changeLog || []).length + '|' + appState.glTransactions.length + '|' + Object.keys(appState.accounts).length + '|' +
+          prState.prs.reduce((n, p) => n + p.history.length, 0) + '|' + prState.log.length;
+        const meta = backupMeta();
+        if (meta.sig !== sig) setBackupMeta({ sig, lastChangeAt: new Date().toISOString() });
+      }
+      renderBackupBar();
+    }
+    function restoreAutosavedState() {
+      try {
+        const raw = localStorage.getItem(APP_STORE_KEY);
+        if (!raw) return false;
+        const saved = JSON.parse(raw);
+        const st = saved && saved.state;
+        if (!st || !st.accounts || st.isReferenceModel) return false;
+        appState = st;
+        if (!appState.materiality) appState.materiality = { pct: 10, amount: 5000 };
+        if (!Array.isArray(appState.changeLog)) appState.changeLog = [];
+        if (!Array.isArray(appState.glTransactions)) appState.glTransactions = [];
+        if (!appState.forecastFreeze || typeof appState.forecastFreeze !== 'object') appState.forecastFreeze = {};
+        if (saved.lang === 'ar' || saved.lang === 'en') currentLang = saved.lang;
+        applyLanguageUI();
+        recalculateNextYearProposals(false);
+        refreshAllViews();
+        showToast(ast('restored', { when: prFmtWhen(saved.savedAt) }), 5000);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function backupNow() {
+      saveProjectJSON();
+    }
+    function snoozeBackupReminder() {
+      setBackupMeta({ snoozeUntil: new Date(Date.now() + 4 * 3600 * 1000).toISOString() });
+      renderBackupBar();
+    }
+    function renderBackupBar() {
+      const bar = document.getElementById('backup-bar');
+      if (!bar) return;
+      const meta = backupMeta();
+      let msg = '';
+      if (__autosaveFailed && hasRealWork()) msg = ast('failed');
+      else if (hasRealWork() && !(meta.snoozeUntil && Date.parse(meta.snoozeUntil) > Date.now())) {
+        const last = meta.lastBackupAt ? Date.parse(meta.lastBackupAt) : NaN;
+        const changed = meta.lastChangeAt ? Date.parse(meta.lastChangeAt) : Date.now();
+        if (isNaN(last)) msg = ast('never');
+        else if (changed > last && Date.now() - last > BACKUP_REMIND_MS) msg = ast('old', { when: escapeHtml(prFmtWhen(meta.lastBackupAt)) });
+      }
+      if (!msg) { bar.style.display = 'none'; return; }
+      bar.innerHTML = `<div>${msg}</div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="backupNow()">${escapeHtml(ast('btn'))}</button>${__autosaveFailed ? '' : `<button class="btn btn-outline btn-sm" onclick="snoozeBackupReminder()">${escapeHtml(ast('later'))}</button>`}</div>`;
+      bar.style.display = 'flex';
+    }
+    // Keep the reminder current while the file stays open
+    setInterval(renderBackupBar, 10 * 60 * 1000);
+    // Write a pending change before the tab or the browser closes
+    const flushAutosave = () => { if (__autosaveTimer) { clearTimeout(__autosaveTimer); autosaveNow(); } };
+    window.addEventListener('pagehide', flushAutosave);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAutosave(); });
+
     // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       initFloatingTooltips();
@@ -7782,7 +7919,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       initFrozenColumns();
       document.addEventListener('keydown', e => { if (e.key === 'Escape') prCloseModal(); });
       applyLanguageUI();
-      loadSampleData();
+      // Reopen the last work saved in this browser; otherwise show the sample data
+      if (!restoreAutosavedState()) loadSampleData();
+      __autosaveReady = true;
+      renderBackupBar();
       // Deep link to a tab, e.g. FPA_Budget_And_GL_Analyzer.html#tab-dashboard
       const hashTab = (location.hash || '').replace('#', '');
       if (hashTab && document.getElementById(hashTab) && document.getElementById(hashTab).classList.contains('tab-section')) {

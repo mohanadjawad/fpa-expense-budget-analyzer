@@ -83,7 +83,7 @@ Two pages, **OPEX approvals** and **CAPEX approvals**, add budget control to the
 - **CAPEX** lines are defined separately (add on screen or import from Excel) and do not affect the OPEX analytics.
 - **Excel import** of PRs with English or Arabic headers: every imported PR enters as Pending, with control totals and a list of rejected rows (unknown line, invalid amount, duplicate PR number).
 - **Excel export:** PR register, availability by line (OPEX and CAPEX) and the approval audit trail.
-- PR data is kept in the browser (localStorage) and inside **Save Project**.
+- PR data is saved automatically in the browser (localStorage) and inside **Save Project**.
 
 ## Excel export
 
@@ -120,7 +120,7 @@ HTML5, CSS3 and vanilla JavaScript — no framework, no build step, no backend. 
 
 - Expense accounts only (no revenue sign convention).
 - Calendar fiscal year (January–December), one year per file.
-- Single-user tool: data lives in the browser session; use **Save Project** to keep your work.
+- Single-user tool: data is saved automatically in the browser (localStorage) and restored when the file is reopened on the same computer and browser. That copy is not a backup: a reminder asks for a **Save Project** backup file when there are changes and the last backup is older than one day. Very large General Ledgers can exceed the browser's storage; the tool then says so and the backup file is the way to keep the work.
 
 ## License
 
@@ -143,6 +143,7 @@ HTML5, CSS3 and vanilla JavaScript — no framework, no build step, no backend. 
 - **أهم الخصائص:** لوحة مؤشرات لأداء الميزانية مع رسوم بيانية وفلاتر للفترة والقسم، مقارنة YTD، التوقع الكامل للسنة (EAC)، حد الأهمية النسبية بالاتجاهين، اعتماد وتجميد نسخ التوقعات، مؤشرات الفحص التحليلي (القيود المكررة، تجزئة الفواتير، تركز نهاية الشهر، القيود بدون مرجع)، سجل كامل للتعديلات، وتقرير Excel بلغة الواجهة يبدأ بلوحة مؤشرات تفاعلية (قائمتان للشهر والقسم، معادلات ورسوم Excel أصلية) تليها 6 أوراق تفصيلية.
 - **الملفات الكبيرة:** تمت تجربتها على سجل أستاذ عام من 100,000 سطر ومبالغ بالمليارات: التحديث الكامل حوالي ثانيتين وتصدير التقرير حوالي 10 ثوانٍ.
 - **موافقات طلبات الشراء (PR):** صفحتان «موافقات OPEX» و«موافقات CAPEX»: يُدخل القسم الطالب والمنطقة وبند الموازنة والمبلغ والوصف، فتعرض الأداة المتاح على البند (الموازنة − الفعلي − أوامر الشراء القائمة − الطلبات المعتمدة غير المفوترة)، ثم يوقّع مراقب الموازنة بالموافقة أو الرفض قبل أن يصبح المصروف فعلياً. تشمل: قائمة انتظار التوقيع، سجل الطلبات وحالاتها، مبرر إلزامي عند التجاوز، تنبيه فصل المهام والطلبات المكررة، سجل قرارات مقاوم للتعديل، واستيراد وتصدير Excel.
+- **الحفظ:** كل البيانات والتعديلات تُحفظ تلقائياً في المتصفح وتُسترجع عند فتح الملف مرة أخرى على نفس الجهاز والمتصفح، مع تذكير بحفظ نسخة احتياطية («حفظ المشروع») عند وجود تعديلات ومرور يوم على آخر نسخة.
 - **النطاق:** حسابات المصروفات فقط؛ لا تُستخدم لحسابات الإيرادات (بنود CAPEX في صفحة الموافقات مستقلة عن التحليلات).
 
 الوثيقة الكاملة بالعربية: [`docs/FPA_System_Documentation_And_Cloud_Guide.md`](docs/FPA_System_Documentation_And_Cloud_Guide.md)
